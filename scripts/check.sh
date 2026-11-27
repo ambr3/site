@@ -65,12 +65,11 @@ fi
 
 # Store tile versions vs sibling app manifests (when present).
 declare -A expect=(
-  [weather]="0.8.3"
+  [weather]="0.9.7"
   [notes]="0.2.15"
-  [calendar]="0.3.16"
+  [calendar]="0.3.18"
   [bp]="0.2.4"
-  [convert]="0.1.7"
-  [calc]="0.1.36"
+  [calc]="0.1.39"
   [blocks]="0.1.2"
   [klondike]="0.2.2"
   [munch]="0.1.3"
@@ -83,7 +82,6 @@ declare -A label=(
   [notes]="Seclusa Notes"
   [calendar]="Seclusa Calendar"
   [bp]="Seclusa BP"
-  [convert]="Seclusa Convert"
   [calc]="Seclusa Calc"
   [blocks]="Seclusa Blocks"
   [klondike]="Seclusa Klondike"
@@ -93,7 +91,7 @@ declare -A label=(
   [tds]="Seclusa TDS"
 )
 
-for key in weather notes calendar bp convert calc blocks klondike munch pyramid word tds; do
+for key in weather notes calendar bp calc blocks klondike munch pyramid word tds; do
   ver="${expect[$key]}"
   name="${label[$key]}"
   if grep -A6 "<h2>${name}</h2>" "$html" | grep -q "v${ver}"; then
@@ -107,6 +105,12 @@ if ! grep -q "<h2>Seclusa Games</h2>" "$html"; then
   ok "store no longer lists Seclusa Games hub"
 else
   bad "store should not list Seclusa Games hub"
+fi
+
+if ! grep -q "<h2>Seclusa Convert</h2>" "$html"; then
+  ok "store no longer lists standalone Seclusa Convert"
+else
+  bad "store should not list standalone Seclusa Convert"
 fi
 
 if grep -A12 "<h2>Privacy check</h2>" "$html" | grep -q 'href="check/"' \
@@ -149,7 +153,6 @@ check_app weather weather manifest.json
 check_app notes notes manifest.webmanifest
 check_app calendar calendar manifest.webmanifest
 check_app bp blood-pressure manifest.json
-check_app convert convert manifest.json
 check_app calc calc manifest.json
 check_app blocks seclusa-blocks manifest.json
 check_app klondike seclusa-klondike manifest.json

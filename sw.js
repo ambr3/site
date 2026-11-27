@@ -1,6 +1,6 @@
-const CACHE = "seclusa-site-v27";
+const CACHE = "seclusa-site-v28";
 const BASE = self.location.pathname.replace(/\/[^/]*$/, "/");
-const V = "27";
+const V = "28";
 
 /**
  * Whether a URL is one this worker is allowed to keep a copy of.
@@ -77,7 +77,6 @@ const PRECACHE = [
   BASE + "icons/word-puzzle-glyph.png",
   BASE + "icons/tds-glyph.png",
   BASE + "icons/blood-pressure-glyph.png",
-  BASE + "icons/convert-glyph.png",
   BASE + "icons/calc-glyph.png",
   BASE + "icons/privacy-glyph.png",
   BASE + "icons/email.svg",

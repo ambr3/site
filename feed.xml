@@ -4,7 +4,14 @@
     <title>Seclusa</title>
     <link>https://ambr3.github.io/site/</link>
     <description>Privacy-first Seclusa apps. Source on GitHub.</description>
-    <lastBuildDate>Sat, 21 Nov 2026 13:20:00 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 27 Nov 2026 13:30:00 +0000</lastBuildDate>
+    <item>
+      <title>Store sync &amp; updated About page — Calc 0.1.39, Weather 0.9.7, Calendar 0.3.18</title>
+      <link>https://ambr3.github.io/site/</link>
+      <guid isPermaLink="true">https://ambr3.github.io/site/#site-28</guid>
+      <pubDate>Fri, 27 Nov 2026 13:30:00 +0000</pubDate>
+      <description>Unit converter folded into Seclusa Calc 0.1.39 (standalone Convert removed); Weather 0.9.7 and Calendar 0.3.18 synced; About page updated.</description>
+    </item>
     <item>
       <title>Privacy check catalog update &amp; Calendar 0.3.16</title>
       <link>https://ambr3.github.io/site/check/</link>

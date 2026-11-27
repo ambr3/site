@@ -2,6 +2,15 @@
 
 All notable changes to **SeclusaSite**.
 
+## 28 — 2026-11-27
+
+### Changed
+- Removed standalone Seclusa Convert tile/glyph (unit converter is now built into Seclusa Calc 0.1.39); Daily apps now 6 apps
+- Store tiles synced: Weather 0.9.7, Calendar 0.3.18, Calc 0.1.39
+- About page updated to introduce ambr3 as an app designer and product creator using AI tools to write the code
+- Privacy notice updated (dropped standalone Convert)
+- Asset and service-worker cache version 28
+
 ## 27 — 2026-11-21
 
 ### Changed

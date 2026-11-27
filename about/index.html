@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="Why ambr3 builds Seclusa PWAs — plain talk on privacy, security, and the hard limits.">
+  <meta name="description" content="ambr3 — app designer and product creator behind Seclusa PWAs. Plain talk on privacy, security, and the hard limits.">
   <meta name="theme-color" content="#070b12">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()">
@@ -13,23 +13,23 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Seclusa">
   <meta property="og:title" content="About | Seclusa">
-  <meta property="og:description" content="Why ambr3 builds Seclusa PWAs — plain talk on privacy, security, and the hard limits.">
+  <meta property="og:description" content="ambr3 — app designer and product creator behind Seclusa PWAs. Plain talk on privacy, security, and the hard limits.">
   <meta property="og:url" content="https://ambr3.github.io/site/about/">
   <meta property="og:image" content="https://ambr3.github.io/site/icons/social.png">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="About | Seclusa">
-  <meta name="twitter:description" content="Why ambr3 builds Seclusa PWAs — plain talk on privacy, security, and the hard limits.">
+  <meta name="twitter:description" content="ambr3 — app designer and product creator behind Seclusa PWAs. Plain talk on privacy, security, and the hard limits.">
   <meta name="twitter:image" content="https://ambr3.github.io/site/icons/social.png">
   <link rel="alternate" type="application/rss+xml" title="Seclusa releases" href="../feed.xml">
-  <link rel="icon" type="image/png" sizes="192x192" href="../icons/icon-192.png?v=27">
-  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png?v=27">
-  <script src="../js/theme-boot.js?v=27"></script>
-  <link rel="stylesheet" href="../css/site.css?v=27">
+  <link rel="icon" type="image/png" sizes="192x192" href="../icons/icon-192.png?v=28">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png?v=28">
+  <script src="../js/theme-boot.js?v=28"></script>
+  <link rel="stylesheet" href="../css/site.css?v=28">
 </head>
-<body data-site-v="27">
+<body data-site-v="28">
   <nav class="site-nav" aria-label="Primary">
     <a class="brand" href="../">
-      <img class="brand-mark" src="../icons/icon-192.png?v=27" width="40" height="40" alt="Seclusa">
+      <img class="brand-mark" src="../icons/icon-192.png?v=28" width="40" height="40" alt="Seclusa">
     </a>
     <ul class="links">
       <li><a href="../#apps">Apps</a></li>
@@ -52,15 +52,22 @@
   <main>
     <header class="page-head wrap">
       <p class="label">// About</p>
-      <h1>Why I make PWAs</h1>
-      <p>Plain talk. Good bits and caveats. No sales pitch.</p>
+      <h1>App designer &amp; product creator</h1>
+      <p>Plain talk on who I am, how Seclusa apps get made, and why I ship them as PWAs. Good bits and caveats. No sales pitch.</p>
     </header>
 
     <div class="about-frame wrap">
       <section class="about-body" id="about">
         <section class="about-section">
-          <p>I’m ambr3. I make Seclusa apps as Progressive Web Apps (PWAs). Fancy name, simple idea: a website you can install, that can work offline, and that runs inside your browser like other websites do.</p>
-          <p>I care about privacy first, then security. PWAs help with both when you build them the hard way: data on your device, no accounts, no trackers. That is usually better for privacy than a typical store app. It is <strong>not</strong> automatically safer than every native app forever. I will say the bad parts too.</p>
+          <h2>About me</h2>
+          <p>I’m ambr3 — an <strong>app designer and product creator</strong>, not a traditional software developer. I come up with the ideas, design how each app looks and works, set the privacy rules, test everything myself, and use AI tools to write the code.</p>
+          <p>I would rather be upfront about that than pretend I hand-code every line. My focus is shaping clean, useful products that stay out of your way and respect your privacy, then steering AI to turn those designs into working, open-source apps.</p>
+        </section>
+
+        <section class="about-section">
+          <h2>Why PWAs</h2>
+          <p>I ship Seclusa products as Progressive Web Apps (PWAs). Fancy name, simple idea: a website you can install, that can work offline, and that runs inside your browser like other websites do.</p>
+          <p>I care about privacy first, then security. PWAs help with both when you design them the hard way: data on your device, no accounts, no trackers. That is usually better for privacy than a typical store app. It is <strong>not</strong> automatically safer than every native app forever. I will say the bad parts too.</p>
         </section>
 
         <section class="about-section">
@@ -107,9 +114,9 @@
           <p>It does <strong>not</strong> make takeover impossible. Fake login pages can still trick some phone-app codes in real time. Stolen sessions or access tokens can push code without typing 2FA again. GitHub has warned about this and says <a href="https://github.blog/news-insights/company-news/security-alert-new-phishing-campaign-targets-github-users/" rel="noopener noreferrer">hardware security keys</a> are stronger than app codes for that.</p>
           <h3>CodeQL on GitHub — does it help?</h3>
           <p>I also run <a href="https://docs.github.com/en/code-security/code-scanning/introduction-to-code-scanning/about-code-scanning-with-codeql" rel="noopener noreferrer">CodeQL</a> code scanning on the GitHub repos. That is an automatic checker that looks through the source for known dangerous patterns (things like injection bugs and other common security mistakes).</p>
-          <p>It helps catch some accidents in code I write. It does <strong>not</strong> stop a stolen account from publishing bad files, and it will not catch every bug — only problems its rules know how to spot. Think of it as a seatbelt for coding mistakes, not a lock on the hosting account.</p>
+          <p>It helps catch some accidents in the AI-written code. It does <strong>not</strong> stop a stolen account from publishing bad files, and it will not catch every bug — only problems its rules know how to spot. Think of it as a seatbelt for coding mistakes, not a lock on the hosting account.</p>
           <h3>AI helpers and anyone who can push</h3>
-          <p>I sometimes use AI coding tools (like Cursor) that can change files and, when I allow it, push to GitHub. Those tools sit <strong>inside</strong> the same trust line as a human with write access.</p>
+          <p>I use AI coding tools (like Cursor) to turn my designs into code, edit files, and — when I allow it — push to GitHub. Those tools sit <strong>inside</strong> the same trust line as a human with write access.</p>
           <p>If bad code lands on <code>main</code> / GitHub Pages — because of a bug, a bad instruction, a compromised session, or me clicking “approve” without reading — that is the same class of failure as a stolen GitHub login: poisoned files on the live site. Mitigations that help: I approve pushes, I can read the diff, and open source leaves a public trail. The AI is not outside the threat model. It is one more hand that can publish.</p>
           <h3>Kill switch</h3>
           <p>If something ever looked wrong: clear the site’s data, remove the PWA, and only use it again after the real site is fixed. See also <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Clear-Site-Data" rel="noopener noreferrer">Clear-Site-Data</a>.</p>
@@ -117,7 +124,7 @@
 
         <section class="about-section">
           <h2>Why Seclusa</h2>
-          <p><em>Seclusa</em> means private, secluded, set apart. I make these apps for myself and for anyone who wants useful tools without handing their life to a store profile or a sync server.</p>
+          <p><em>Seclusa</em> means private, secluded, set apart. I design these products for myself and for anyone who wants useful tools without handing their life to a store profile or a sync server.</p>
           <p>Everything here is open source on <a href="https://github.com/ambr3" rel="noopener noreferrer">GitHub</a>. Browse the <a href="../#apps">app store</a>, install what you need, and keep your data yours.</p>
         </section>
 
@@ -172,11 +179,11 @@
     </div>
       </div>
       <div class="foot-bottom">
-        <p class="foot-legal"><span class="foot-legal__mark" aria-hidden="true">©</span><span class="foot-legal__text">2026 Seclusa · <a href="../COPYING.txt">GPL-3.0</a> · <span class="foot-ver">v27</span></span></p>
+        <p class="foot-legal"><span class="foot-legal__mark" aria-hidden="true">©</span><span class="foot-legal__text">2026 Seclusa · <a href="../COPYING.txt">GPL-3.0</a> · <span class="foot-ver">v28</span></span></p>
         <p class="foot-credit">Made with ❤️ 🇬🇧</p>
       </div>
     </div>
   </footer>
-  <script src="../js/site.js?v=27"></script>
+  <script src="../js/site.js?v=28"></script>
 </body>
 </html>
