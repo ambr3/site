@@ -1,28 +1,20 @@
 # Seclusa Site
 
-Static marketing site for Seclusa apps. Plain HTML, CSS and JS — no build step.
+The website for Seclusa apps.
 
-Hosted on GitHub Pages from this repository.
+- Lists every Seclusa app with links to open it or view its source code.
+- Includes an about page, privacy page, and privacy check page.
+- Works offline once opened, with no accounts, no adverts, and no tracking.
+- Visit: https://ambr3.github.io/site/
 
-## Features
-
-- Version 29
-- Links to each app’s GitHub Pages demo and source repo
-- Privacy check toolkit on `/check/` (local policy, headers, URLs, app notes)
-- Works offline once you have opened it (service worker)
-- No accounts, no analytics, no ads
-- Public URL: `https://ambr3.github.io/site/` (GitHub repo `ambr3/site`)
-
-## Usage
-
-Open `index.html` locally, or enable GitHub Pages for this repo (serve from the root).
-
-## Checks
-
-```bash
-./scripts/check.sh
-```
-
-## License
+## Licence
 
 GPL-3.0. See [LICENSE](LICENSE) and [COPYING.txt](COPYING.txt).
+
+## Disclaimer
+
+These projects are built by a hobbyist with AI coding tools, mainly Cursor. I review the code as well as I can, but I'm not a professional software developer, and the code has not been independently security audited.
+
+I've kept these apps static, with no server-side code, to limit the risk. Even so, use them at your own risk. I'd avoid relying on them for anything that handles sensitive data or needs strong security.
+
+The code is open source, so anyone is welcome to read, improve, or fix it. If you spot a security issue or a bug, please open an issue or a pull request.

@@ -65,17 +65,17 @@ fi
 
 # Store tile versions vs sibling app manifests (when present).
 declare -A expect=(
-  [weather]="0.9.7"
-  [notes]="0.2.15"
-  [calendar]="0.3.18"
-  [bp]="0.2.4"
-  [calc]="0.1.39"
-  [blocks]="0.1.2"
-  [klondike]="0.2.2"
-  [munch]="0.1.3"
-  [pyramid]="0.2.1"
-  [word]="0.4.1"
-  [tds]="0.1.66"
+  [weather]="0.9.9"
+  [notes]="0.2.16"
+  [calendar]="0.3.19"
+  [bp]="0.2.5"
+  [calc]="0.1.40"
+  [blocks]="0.1.3"
+  [klondike]="0.2.3"
+  [munch]="0.1.4"
+  [pyramid]="0.2.2"
+  [word]="0.4.2"
+  [tds]="0.1.67"
 )
 declare -A label=(
   [weather]="Seclusa Weather"

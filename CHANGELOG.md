@@ -2,6 +2,13 @@
 
 All notable changes to **SeclusaSite**.
 
+## 30 — 2026-11-30
+
+### Changed
+- Simplified README in plain English and added hobbyist/AI disclaimer
+- Synced store app versions (Weather 0.9.9, Notes 0.2.16, Calendar 0.3.19, BP 0.2.5, Calc 0.1.40, Blocks 0.1.3, Klondike 0.2.3, Munch 0.1.4, Pyramid 0.2.2, Word Puzzle 0.4.2, TDS 0.1.67)
+- Asset and service-worker cache version 30
+
 ## 29 — 2026-11-30
 
 ### Changed
