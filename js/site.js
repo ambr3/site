@@ -115,15 +115,13 @@
 
   if ("serviceWorker" in navigator) {
     // Derive the site root from this script's URL so GitHub Pages project
-    // paths (/website/) and the /p/ preview root both register the right SW.
+    // paths (/site/) register the right SW.
     let root = "/";
     const script = document.querySelector('script[src*="js/site.js"]');
     if (script) {
       try {
         root = new URL("../", new URL(script.getAttribute("src"), location.href)).pathname;
       } catch (_) { /* keep / */ }
-    } else if (location.pathname.startsWith("/p/")) {
-      root = "/p/";
     }
     navigator.serviceWorker.register(`${root}sw.js`).catch(() => {});
   }

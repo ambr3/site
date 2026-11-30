@@ -2,6 +2,15 @@
 
 All notable changes to **SeclusaSite**.
 
+## 31 — 2026-11-30
+
+### Changed
+- Simplified home store: removed rules strip, What's new, Personal favorites, About teaser, and RSS feed/links; moved install tip below app categories
+- Added **Archive** section (`Seclusa Pyramid` moved from Games alongside archived `Seclusa Games`)
+- Removed app version numbers and bottom Source buttons from store tiles; replaced version pills with **Repo/Source** GitHub links
+- Removed dead CSS, dead JS/SW precache entries, and 30 unused assets (`icons/brand/`, old 192px/glyph icons, `changelogs/`, `_headers`, `.htaccess`, `feed.xml`)
+- Asset and service-worker cache version 31
+
 ## 30 — 2026-11-30
 
 ### Changed

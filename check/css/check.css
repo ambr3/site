@@ -159,56 +159,6 @@ html[data-theme="light"] .check-kit {
   line-height: 1.45;
   color: var(--text-dim);
 }
-.disclaimer {
-  margin-top: 8px;
-  padding: 12px;
-  border: 1px solid color-mix(in srgb, var(--warn) 40%, var(--border));
-  border-radius: var(--radius);
-  background: var(--surface-2);
-  font-size: 14px;
-}
-.disclaimer p { margin: 0; }
-.disclaimer a {
-  color: var(--text);
-  text-decoration: underline;
-  text-underline-offset: 2px;
-}
-
-button.text-link {
-  display: inline;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--text);
-  font: inherit;
-  font-weight: 600;
-  text-decoration: underline;
-  text-underline-offset: 2px;
-  cursor: pointer;
-}
-
-/* ---------------------------------------------------------------- footer */
-
-.check-kit .check-foot {
-  margin: 28px 0 0;
-  padding: 14px 4px 8px;
-  text-align: center;
-  font-size: 13px;
-  line-height: 1.6;
-  color: var(--text-dim);
-}
-.check-kit .check-foot p { margin: 0; }
-.check-kit .check-foot a {
-  color: var(--text);
-  text-decoration: underline;
-  text-underline-offset: 2px;
-}
-.check-kit .check-foot a:hover { color: var(--accent); }
-.check-kit .check-foot .heart,
-.check-kit .check-foot .flag {
-  display: inline;
-  font-style: normal;
-}
 
 .status {
   min-height: 0;

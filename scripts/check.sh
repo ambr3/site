@@ -2,7 +2,6 @@
 # Lightweight consistency checks for the Seclusa marketing site.
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-APPS="$(cd "$ROOT/.." && pwd)"
 fail=0
 
 ok() { printf 'ok  %s\n' "$*"; }
@@ -43,7 +42,7 @@ else
   ok "no stale /website/ Pages URLs"
 fi
 if ! grep -R --include='*.html' --include='*.xml' --include='robots.txt' -n 'ambr3.github.io/site/' "$ROOT" >/dev/null; then
-  bad "expected ambr3.github.io/site/ in canonicals / sitemap / robots / feed"
+  bad "expected ambr3.github.io/site/ in canonicals / sitemap / robots"
 else
   ok "Pages URLs use /site/"
 fi
@@ -51,10 +50,11 @@ fi
 html="$ROOT/index.html"
 
 if grep -q 'id="cat-daily"' "$html" && grep -q '>Daily apps<' "$html" \
-  && grep -q 'id="cat-games"' "$html" && grep -q '>Games<' "$html"; then
-  ok "store has Daily apps and Games categories"
+  && grep -q 'id="cat-games"' "$html" && grep -q '>Games<' "$html" \
+  && grep -q 'id="cat-archive"' "$html" && grep -q '>Archive<' "$html"; then
+  ok "store has Daily apps, Games, and Archive categories"
 else
-  bad "store missing Daily apps / Games category headings"
+  bad "store missing Daily apps / Games / Archive category headings"
 fi
 
 if grep -q 'href="check/"' "$html" && [[ -f "$ROOT/check/index.html" ]]; then
@@ -63,19 +63,21 @@ else
   bad "missing check/ page or home link"
 fi
 
-# Store tile versions vs sibling app manifests (when present).
-declare -A expect=(
-  [weather]="0.9.9"
-  [notes]="0.2.16"
-  [calendar]="0.3.19"
-  [bp]="0.2.5"
-  [calc]="0.1.40"
-  [blocks]="0.1.3"
-  [klondike]="0.2.3"
-  [munch]="0.1.4"
-  [pyramid]="0.2.2"
-  [word]="0.4.2"
-  [tds]="0.1.67"
+# Store tiles: no app version numbers; every tile links to its GitHub repo.
+declare -A repo=(
+  [weather]="weather"
+  [notes]="notes"
+  [calendar]="calendar"
+  [bp]="b-pressure"
+  [calc]="calc"
+  [privacy]="site"
+  [blocks]="seclusa-blocks"
+  [klondike]="seclusa-klondike"
+  [munch]="seclusa-munch"
+  [word]="seclusa-word-puzzle"
+  [tds]="seclusa-tds"
+  [pyramid]="seclusa-pyramid"
+  [games]="games"
 )
 declare -A label=(
   [weather]="Seclusa Weather"
@@ -83,34 +85,76 @@ declare -A label=(
   [calendar]="Seclusa Calendar"
   [bp]="Seclusa BP"
   [calc]="Seclusa Calc"
+  [privacy]="Privacy check"
   [blocks]="Seclusa Blocks"
   [klondike]="Seclusa Klondike"
   [munch]="Seclusa Munch"
-  [pyramid]="Seclusa Pyramid"
   [word]="Seclusa Word Puzzle"
   [tds]="Seclusa TDS"
+  [pyramid]="Seclusa Pyramid"
+  [games]="Seclusa Games"
 )
 
-for key in weather notes calendar bp calc blocks klondike munch pyramid word tds; do
-  ver="${expect[$key]}"
+for key in weather notes calendar bp calc privacy blocks klondike munch word tds pyramid games; do
+  r="${repo[$key]}"
   name="${label[$key]}"
-  if grep -A6 "<h2>${name}</h2>" "$html" | grep -q "v${ver}"; then
-    ok "store tile ${name} shows v${ver}"
+  if grep -A6 "<h2>${name}</h2>" "$html" | grep -q "href=\"https://github.com/ambr3/${r}\"[^>]*>Repo/Source</a>"; then
+    ok "store tile ${name} links meta Repo/Source -> ambr3/${r}"
   else
-    bad "store tile ${name} should show v${ver}"
+    bad "store tile ${name} missing meta Repo/Source link -> ambr3/${r}"
   fi
 done
 
-if ! grep -q "<h2>Seclusa Games</h2>" "$html"; then
-  ok "store no longer lists Seclusa Games hub"
+if grep -E '<div class="meta">.*v[0-9]+\.[0-9]+' "$html" >/dev/null; then
+  bad "store tiles should not display app version numbers"
 else
-  bad "store should not list Seclusa Games hub"
+  ok "store tiles have no app version numbers"
+fi
+
+if sed -n '/id="apps"/,/<\/main>/p' "$html" | grep -q '>Source</a>'; then
+  bad "store tiles should not have separate bottom Source buttons"
+else
+  ok "store tiles have no bottom Source buttons"
+fi
+
+daily_html="$(sed -n '/id="cat-daily"/,/id="cat-games"/p' "$html")"
+games_html="$(sed -n '/id="cat-games"/,/id="cat-archive"/p' "$html")"
+archive_html="$(sed -n '/id="cat-archive"/,/<\/main>/p' "$html")"
+
+check_cat_count() {
+  local id="$1" block="$2"
+  local label_n actual_n
+  label_n="$(grep -oE '<p class="app-cat__count">[0-9]+ apps' <<<"$block" | head -1 | grep -oE '[0-9]+')"
+  actual_n="$(grep -c '<article class="app-tile">' <<<"$block" || true)"
+  if [[ -n "$label_n" && "$label_n" == "$actual_n" ]]; then
+    ok "${id} count (${label_n}) matches tile count"
+  else
+    bad "${id} count label (${label_n:-missing}) != actual tiles (${actual_n})"
+  fi
+}
+
+check_cat_count "cat-daily" "$daily_html"
+check_cat_count "cat-games" "$games_html"
+check_cat_count "cat-archive" "$archive_html"
+
+if grep -q "<h2>Seclusa Games</h2>" <<<"$archive_html" \
+  && grep -q "<h2>Seclusa Pyramid</h2>" <<<"$archive_html" \
+  && ! grep -q "<h2>Seclusa Pyramid</h2>" <<<"$games_html"; then
+  ok "Archive lists Seclusa Pyramid and Seclusa Games (not in Games)"
+else
+  bad "Seclusa Pyramid and Seclusa Games should be in Archive only"
 fi
 
 if ! grep -q "<h2>Seclusa Convert</h2>" "$html"; then
   ok "store no longer lists standalone Seclusa Convert"
 else
   bad "store should not list standalone Seclusa Convert"
+fi
+
+if ! grep -qi "ambr3\.github\.io/transport" "$html"; then
+  ok "store does not list personal transport app"
+else
+  bad "store should not list personal transport app"
 fi
 
 if grep -A12 "<h2>Privacy check</h2>" "$html" | grep -q 'href="check/"' \
@@ -122,44 +166,10 @@ fi
 
 if grep -A18 "<h2>Seclusa TDS</h2>" "$html" | grep -q 'href="https://ambr3.github.io/seclusa-tds/"' \
   && grep -A18 "<h2>Seclusa TDS</h2>" "$html" | grep -q 'href="https://github.com/ambr3/seclusa-tds"'; then
-  ok "store tile Seclusa TDS has Open/Source links"
+  ok "store tile Seclusa TDS has Open and Repo/Source links"
 else
   bad "store tile Seclusa TDS should link to Pages and GitHub"
 fi
-
-read_manifest_version() {
-  local file="$1"
-  sed -n 's/.*"version"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' "$file" | head -1
-}
-
-check_app() {
-  local key="$1" dir="$2" manifest="$3"
-  local path="$APPS/$dir/$manifest"
-  local want="${expect[$key]}"
-  if [[ ! -f "$path" ]]; then
-    bad "missing app manifest $path"
-    return
-  fi
-  local got
-  got="$(read_manifest_version "$path")"
-  if [[ "$got" == "$want" ]]; then
-    ok "local ${dir} manifest is ${got}"
-  else
-    bad "local ${dir} manifest is '${got}', store expects ${want}"
-  fi
-}
-
-check_app weather weather manifest.json
-check_app notes notes manifest.webmanifest
-check_app calendar calendar manifest.webmanifest
-check_app bp blood-pressure manifest.json
-check_app calc calc manifest.json
-check_app blocks seclusa-blocks manifest.json
-check_app klondike seclusa-klondike manifest.json
-check_app munch seclusa-munch manifest.json
-check_app pyramid seclusa-pyramid manifest.json
-check_app word seclusa-word-puzzle manifest.json
-check_app tds seclusa-tds manifest.json
 
 # apps/ redirect should carry the same privacy/security meta posture.
 if grep -q 'Content-Security-Policy' "$ROOT/apps/index.html" \
