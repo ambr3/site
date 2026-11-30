@@ -2,6 +2,12 @@
 
 All notable changes to **SeclusaSite**.
 
+## 29 — 2026-11-30
+
+### Changed
+- Rewrote the **About me** intro on `/about/` in ambr3’s own words (hobbyist app & product creator, AI-coded static PWAs using Cursor, built for friends and family and open source)
+- Asset and service-worker cache version 29
+
 ## 28 — 2026-11-27
 
 ### Changed

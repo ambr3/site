@@ -4,7 +4,14 @@
     <title>Seclusa</title>
     <link>https://ambr3.github.io/site/</link>
     <description>Privacy-first Seclusa apps. Source on GitHub.</description>
-    <lastBuildDate>Fri, 27 Nov 2026 13:30:00 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 30 Nov 2026 12:35:00 +0000</lastBuildDate>
+    <item>
+      <title>Updated About me intro</title>
+      <link>https://ambr3.github.io/site/about/</link>
+      <guid isPermaLink="true">https://ambr3.github.io/site/#site-29</guid>
+      <pubDate>Mon, 30 Nov 2026 12:35:00 +0000</pubDate>
+      <description>Rewrote the About me intro on /about/ in ambr3’s own words on hobbyist product creation, AI-coded static PWAs, and open source.</description>
+    </item>
     <item>
       <title>Store sync &amp; updated About page — Calc 0.1.39, Weather 0.9.7, Calendar 0.3.18</title>
       <link>https://ambr3.github.io/site/</link>
