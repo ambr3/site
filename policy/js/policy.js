@@ -189,6 +189,13 @@
 
   var MAX_INPUT = 200000;
 
+  var SAMPLE =
+    "Acme Services Privacy Notice.\n\n" +
+    "We may sell your personal information to marketing partners for compensation.\n" +
+    "We do not sell your personal information to data brokers in some regions.\n" +
+    "We use interest-based ads and may retain your information indefinitely.\n" +
+    "Disputes are subject to binding arbitration and a class-action waiver.\n";
+
   function analyse(raw) {
     var text = typeof raw === "string" ? raw : "";
     var truncated = false;
@@ -266,6 +273,7 @@
   root.PrivacyPolicy = {
     CLAUSES: CLAUSES,
     MAX_INPUT: MAX_INPUT,
+    SAMPLE: SAMPLE,
     analyse: analyse
   };
 })(typeof window !== "undefined" ? window : globalThis);

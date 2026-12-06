@@ -1,0 +1,295 @@
+/*
+ * Seclusa Wallpapers gallery styles.
+ */
+
+.wall-wrap {
+  padding-bottom: 3rem;
+}
+
+.wall-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.wall-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.wall-chip {
+  min-height: 2rem;
+  padding: 0 0.75rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--fog);
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.15s var(--ease), background 0.15s var(--ease), color 0.15s var(--ease);
+}
+
+.wall-chip:hover {
+  border-color: var(--accent);
+  color: var(--paper);
+  background: var(--panel-2);
+}
+
+.wall-chip.active {
+  border-color: var(--accent);
+  color: var(--paper);
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
+}
+
+.wall-count {
+  margin: 0;
+  color: var(--fog);
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.wall-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+@media (min-width: 720px) {
+  .wall-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.15rem;
+  }
+}
+
+@media (min-width: 1040px) {
+  .wall-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.wall-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  border-radius: 14px;
+  background: var(--panel);
+  transition: border-color 0.2s var(--ease), transform 0.2s var(--ease);
+}
+
+.wall-card[hidden] {
+  display: none;
+}
+
+.wall-card:hover {
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--line-strong));
+  transform: translateY(-2px);
+}
+
+.wall-preview {
+  display: block;
+  position: relative;
+  aspect-ratio: 9 / 19.5;
+  overflow: hidden;
+  background: var(--ink-2);
+}
+
+.wall-preview img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.28s var(--ease);
+}
+
+.wall-card:hover .wall-preview img {
+  transform: scale(1.025);
+}
+
+.wall-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 0.7rem 0.75rem;
+  border-top: 1px solid var(--line);
+}
+
+.wall-meta h2 {
+  margin: 0;
+  font-family: var(--display);
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--paper);
+}
+
+.wall-meta p {
+  margin: 0.2rem 0 0;
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  color: var(--fog);
+}
+
+.wall-dl {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 1.95rem;
+  padding: 0 0.7rem;
+  border: 1px solid var(--accent-dim);
+  border-radius: 8px;
+  background: var(--accent);
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: filter 0.15s var(--ease);
+}
+
+.wall-dl:hover {
+  filter: brightness(1.08);
+  text-decoration: none;
+  color: var(--ink);
+}
+
+html[data-theme="light"] .wall-dl,
+html[data-theme="light"] .wall-btn--primary {
+  color: #fff;
+}
+
+@media (prefers-color-scheme: light) {
+  html:not([data-theme="dark"]) .wall-dl,
+  html:not([data-theme="dark"]) .wall-btn--primary {
+    color: #fff;
+  }
+}
+
+/* Lightbox dialog */
+.wall-dialog {
+  width: min(94vw, 48rem);
+  max-height: 92vh;
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: 16px;
+  background: var(--panel);
+  color: var(--paper);
+  overflow: hidden;
+}
+
+.wall-dialog::backdrop {
+  background: rgba(5, 8, 13, 0.82);
+  backdrop-filter: blur(4px);
+}
+
+.wall-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.wall-dialog__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem 0.9rem;
+  padding: 0.75rem 0.95rem;
+  border-bottom: 1px solid var(--line);
+  background: var(--panel-2);
+}
+
+.wall-dialog__info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.wall-dialog__info strong {
+  font-family: var(--display);
+  font-size: 0.95rem;
+  line-height: 1.25;
+}
+
+.wall-dialog__info span {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: var(--fog);
+}
+
+.wall-dialog__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.wall-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2rem;
+  padding: 0 0.72rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--paper);
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.wall-btn:hover {
+  border-color: var(--accent);
+  background: var(--panel);
+  text-decoration: none;
+}
+
+.wall-btn--primary {
+  border-color: var(--accent-dim);
+  background: var(--accent);
+  color: var(--ink);
+}
+
+.wall-btn--primary:hover {
+  background: var(--accent);
+  filter: brightness(1.08);
+  color: var(--ink);
+}
+
+.wall-dialog__stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 0.85rem;
+  overflow: auto;
+  background: var(--ink);
+}
+
+.wall-dialog__stage img {
+  display: block;
+  max-width: 100%;
+  max-height: calc(92vh - 5.5rem);
+  width: auto;
+  height: auto;
+  border-radius: 10px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wall-card:hover,
+  .wall-card:hover .wall-preview img {
+    transform: none;
+  }
+}

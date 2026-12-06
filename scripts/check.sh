@@ -19,7 +19,7 @@ site_v="$(sed -n 's/^const V = "\([^"]*\)";/\1/p' "$ROOT/sw.js" | head -1)"
 if [[ -z "$site_v" ]]; then
   bad "could not read V from sw.js"
 else
-  for f in "$ROOT/index.html" "$ROOT/offline.html" "$ROOT/about/index.html" "$ROOT/privacy/index.html" "$ROOT/check/index.html"; do
+  for f in "$ROOT/index.html" "$ROOT/offline.html" "$ROOT/about/index.html" "$ROOT/privacy/index.html" "$ROOT/policy/index.html" "$ROOT/wallpapers/index.html"; do
     if grep -q "?v=${site_v}" "$f" && grep -qE "data-site-v=\"${site_v}\"|foot-ver\">v${site_v}|theme-boot.js\\?v=${site_v}" "$f"; then
       ok "version ${site_v} in $(basename "$(dirname "$f")")/$(basename "$f")"
     elif grep -q "?v=${site_v}" "$f"; then
@@ -57,10 +57,37 @@ else
   bad "store missing Daily apps / Games / Archive category headings"
 fi
 
-if grep -q 'href="check/"' "$html" && [[ -f "$ROOT/check/index.html" ]]; then
-  ok "Privacy check page and home nav/store link exist"
+if [[ -f "$ROOT/policy/index.html" ]] \
+  && grep -q 'href="policy/"' "$html" \
+  && ! sed -n '/<nav class="site-nav"/,/<\/nav>/p' "$html" | grep -q 'policy/'; then
+  ok "Policy checker page exists and is linked from footer only"
 else
-  bad "missing check/ page or home link"
+  bad "Policy checker should exist at policy/ and be linked from footer only"
+fi
+
+if [[ -f "$ROOT/wallpapers/index.html" ]] \
+  && grep -q 'href="wallpapers/"' "$html" \
+  && ! sed -n '/<nav class="site-nav"/,/<\/nav>/p' "$html" | grep -q 'wallpapers/'; then
+  ok "Wallpapers page exists and is linked from footer only"
+else
+  bad "Wallpapers should exist at wallpapers/ and be linked from footer only"
+fi
+
+wall_missing=0
+while IFS= read -r ref; do
+  if [[ ! -f "$ROOT/wallpapers/$ref" ]]; then
+    bad "missing wallpaper asset wallpapers/$ref"
+    wall_missing=1
+  fi
+done < <(grep -oE '(full|thumbs)/[0-9a-zA-Z._-]+' "$ROOT/wallpapers/index.html" | sort -u)
+if [[ "$wall_missing" -eq 0 ]]; then
+  ok "all wallpaper full/thumb assets exist on disk"
+fi
+
+if [[ ! -d "$ROOT/check" ]] && ! grep -q 'Privacy check' "$html"; then
+  ok "Privacy check purged from site"
+else
+  bad "Privacy check directory or links still present"
 fi
 
 # Store tiles: no app version numbers; every tile links to its GitHub repo.
@@ -70,7 +97,6 @@ declare -A repo=(
   [calendar]="calendar"
   [bp]="b-pressure"
   [calc]="calc"
-  [privacy]="site"
   [blocks]="seclusa-blocks"
   [klondike]="seclusa-klondike"
   [munch]="seclusa-munch"
@@ -85,7 +111,6 @@ declare -A label=(
   [calendar]="Seclusa Calendar"
   [bp]="Seclusa BP"
   [calc]="Seclusa Calc"
-  [privacy]="Privacy check"
   [blocks]="Seclusa Blocks"
   [klondike]="Seclusa Klondike"
   [munch]="Seclusa Munch"
@@ -95,7 +120,7 @@ declare -A label=(
   [games]="Seclusa Games"
 )
 
-for key in weather notes calendar bp calc privacy blocks klondike munch word tds pyramid games; do
+for key in weather notes calendar bp calc blocks klondike munch word tds pyramid games; do
   r="${repo[$key]}"
   name="${label[$key]}"
   if grep -A6 "<h2>${name}</h2>" "$html" | grep -q "href=\"https://github.com/ambr3/${r}\"[^>]*>Repo/Source</a>"; then
@@ -157,13 +182,6 @@ else
   bad "store should not list personal transport app"
 fi
 
-if grep -A12 "<h2>Privacy check</h2>" "$html" | grep -q 'href="check/"' \
-  && ! grep -A14 "<h2>Privacy check</h2>" "$html" | grep -qE 'href="https://(ambr3\.github\.io/privacy-check/|github\.com/ambr3/privacy-check)"'; then
-  ok "store tile Privacy check opens /check/ on this site"
-else
-  bad "store tile Privacy check should Open check/ without the old privacy-check repo links"
-fi
-
 if grep -A18 "<h2>Seclusa TDS</h2>" "$html" | grep -q 'href="https://ambr3.github.io/seclusa-tds/"' \
   && grep -A18 "<h2>Seclusa TDS</h2>" "$html" | grep -q 'href="https://github.com/ambr3/seclusa-tds"'; then
   ok "store tile Seclusa TDS has Open and Repo/Source links"
@@ -186,7 +204,7 @@ else
   ok "no global a/s shortcuts in site.js"
 fi
 
-for f in "$ROOT/index.html" "$ROOT/offline.html" "$ROOT/about/index.html" "$ROOT/privacy/index.html" "$ROOT/check/index.html"; do
+for f in "$ROOT/index.html" "$ROOT/offline.html" "$ROOT/about/index.html" "$ROOT/privacy/index.html" "$ROOT/policy/index.html" "$ROOT/wallpapers/index.html"; do
   if grep -q 'data-theme-opt="system"' "$f" && grep -q 'data-theme-opt="light"' "$f" && grep -q 'data-theme-opt="dark"' "$f"; then
     ok "theme sheet in ${f#"$ROOT"/}"
   else

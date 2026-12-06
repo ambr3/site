@@ -3,7 +3,7 @@
 The website for Seclusa apps.
 
 - Lists every Seclusa app with links to open it or view its source code.
-- Includes an about page, privacy page, and privacy check page.
+- Includes an about page, privacy page, local policy checker, and phone wallpapers.
 - Works offline once opened, with no accounts, no adverts, and no tracking.
 - Visit: https://ambr3.github.io/site/
 

@@ -2,6 +2,14 @@
 
 All notable changes to **SeclusaSite**.
 
+## 32 — 2026-12-06
+
+### Changed
+- Purged **Privacy check** (`check/`, app recommendations, email headers, URL checks, top-nav link, hero CTA, store tile, and `icons/privacy-glyph.png`); `Daily apps` is now `5 apps`
+- Moved the standalone local **Policy checker** to `/policy/` and linked it from the footer only
+- Added **Wallpapers** gallery at `/wallpapers/` (linked from the footer only) with 12 Seclusa phone wallpapers (`1440×3120` JPEG downloads + lightweight WebP thumbnails, All/Dark/Light filters, and full-size preview dialog)
+- Asset and service-worker cache version 32
+
 ## 31 — 2026-11-30
 
 ### Changed

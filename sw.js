@@ -1,6 +1,6 @@
-const CACHE = "seclusa-site-v31";
+const CACHE = "seclusa-site-v32";
 const BASE = self.location.pathname.replace(/\/[^/]*$/, "/");
-const V = "31";
+const V = "32";
 
 /**
  * Whether a URL is one this worker is allowed to keep a copy of.
@@ -12,6 +12,7 @@ const V = "31";
  * `URL.search` includes the leading `?`, so the stamp check must too.
  */
 function cacheable(url) {
+  if (url.pathname.indexOf("/wallpapers/full/") !== -1) return false;
   return url.search === "" || url.search === "?v=" + V;
 }
 
@@ -49,18 +50,18 @@ const PRECACHE = [
   BASE + "offline.html",
   BASE + "about/",
   BASE + "privacy/",
-  BASE + "check/",
-  BASE + "check/index.html",
+  BASE + "policy/",
+  BASE + "policy/index.html",
+  BASE + "wallpapers/",
+  BASE + "wallpapers/index.html",
   BASE + "css/site.css?v=" + V,
   BASE + "js/site.js?v=" + V,
   BASE + "js/theme-boot.js?v=" + V,
-  BASE + "check/css/check.css?v=" + V,
-  BASE + "check/js/check.js?v=" + V,
-  BASE + "check/js/policy.js?v=" + V,
-  BASE + "check/js/headers.js?v=" + V,
-  BASE + "check/js/urls.js?v=" + V,
-  BASE + "check/js/samples.js?v=" + V,
-  BASE + "check/js/apps.js?v=" + V,
+  BASE + "policy/css/policy.css?v=" + V,
+  BASE + "policy/js/policy.js?v=" + V,
+  BASE + "policy/js/page.js?v=" + V,
+  BASE + "wallpapers/css/wallpapers.css?v=" + V,
+  BASE + "wallpapers/js/wallpapers.js?v=" + V,
 
   BASE + "icons/icon-192.png?v=" + V,
   BASE + "icons/logo.png?v=" + V,
@@ -77,7 +78,6 @@ const PRECACHE = [
   BASE + "icons/tds-glyph.png",
   BASE + "icons/blood-pressure-glyph.png",
   BASE + "icons/calc-glyph.png",
-  BASE + "icons/privacy-glyph.png",
   BASE + "icons/email.svg",
   BASE + "icons/github.svg",
   BASE + "icons/matrix.svg",
