@@ -2,6 +2,12 @@
 
 All notable changes to **SeclusaSite**.
 
+## 33 — 2026-12-15
+
+### Changed
+- Removed “hobbyist” from the About me intro
+- Asset and service-worker cache version 33
+
 ## 32 — 2026-12-06
 
 ### Changed

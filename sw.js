@@ -1,6 +1,6 @@
-const CACHE = "seclusa-site-v32";
+const CACHE = "seclusa-site-v33";
 const BASE = self.location.pathname.replace(/\/[^/]*$/, "/");
-const V = "32";
+const V = "33";
 
 /**
  * Whether a URL is one this worker is allowed to keep a copy of.
