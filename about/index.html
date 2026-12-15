@@ -20,15 +20,15 @@
   <meta name="twitter:title" content="About | Seclusa">
   <meta name="twitter:description" content="ambr3 — app designer and product creator behind Seclusa PWAs. Plain talk on privacy, security, and the hard limits.">
   <meta name="twitter:image" content="https://ambr3.github.io/site/icons/social.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="../icons/icon-192.png?v=33">
-  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png?v=33">
-  <script src="../js/theme-boot.js?v=33"></script>
-  <link rel="stylesheet" href="../css/site.css?v=33">
+  <link rel="icon" type="image/png" sizes="192x192" href="../icons/icon-192.png?v=34">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png?v=34">
+  <script src="../js/theme-boot.js?v=34"></script>
+  <link rel="stylesheet" href="../css/site.css?v=34">
 </head>
-<body data-site-v="33">
+<body data-site-v="34">
   <nav class="site-nav" aria-label="Primary">
     <a class="brand" href="../">
-      <img class="brand-mark" src="../icons/icon-192.png?v=33" width="40" height="40" alt="Seclusa">
+      <img class="brand-mark" src="../icons/icon-192.png?v=34" width="40" height="40" alt="Seclusa">
     </a>
     <ul class="links">
       <li><a href="../#apps">Apps</a></li>
@@ -72,7 +72,7 @@
           <h2>More private</h2>
           <p>Privacy means: who can see your stuff, and does anyone need to?</p>
           <h3>Your data stays on your phone</h3>
-          <p>The apps keep notes, calendar events, blood-pressure readings, game scores and so on in browser storage on <em>your</em> device (things like <a href="https://developer.mozilla.org/en-US/docs/Web/API/IndexedDB_API" rel="noopener noreferrer">IndexedDB</a>). They do not upload that to me. Weather is the main exception: it asks <a href="https://open-meteo.com/" rel="noopener noreferrer">Open-Meteo</a> for forecasts, and the app says so.</p>
+          <p>The apps keep notes, calendar events, blood-pressure readings, game scores and so on in browser storage on <em>your</em> device (things like <a href="https://developer.mozilla.org/en-US/docs/Web/API/IndexedDB_API" rel="noopener noreferrer">IndexedDB</a>). They do not upload that to me. <a href="https://ambr3.github.io/weather/" rel="noopener noreferrer">Weather</a> asks Open-Meteo for forecasts, and the tile says so. <a href="https://ambr3.github.io/transport/" rel="noopener noreferrer">Transport</a> sits in its own Live &amp; network row because the map calls other websites.</p>
           <p>No account means no login for me to sell, and no cloud copy of your life sitting on a company server by default.</p>
           <h3>No ads, no spy codes</h3>
           <p>A lot of store apps ship with ad or analytics kits. Those can read a phone advertising ID (<a href="https://privacy.ca.gov/2025/09/limit-mobile-app-tracking/" rel="noopener noreferrer">IDFA on iPhone, GAID on Android</a>) and help follow you across apps. Normal websites and PWAs <a href="https://experienceleague.adobe.com/en/docs/audience-manager/user-guide/features/data-sources/global-data-sources" rel="noopener noreferrer">cannot read those IDs</a>.</p>
@@ -103,7 +103,7 @@
           <p>If a bad person ever got control of that website — for example by taking over the GitHub login — they could send poisoned app code next time you are online. Your browser would run it, thinking it is still Seclusa.</p>
           <p>That is the <a href="https://www.privacyguides.org/articles/2024/11/30/pwa-vs-iwa/" rel="noopener noreferrer">Privacy Guides</a> point: with a normal website or PWA, you have to trust whoever controls the site every time it updates — not only the first time you installed it. For something like a crypto messenger, that worry is a really big deal. For notes and weather on your own device, it still matters, but the prize for an attacker is smaller.</p>
           <h3>What helps — and what does not</h3>
-          <p>Seclusa apps are just <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/about-github-pages" rel="noopener noreferrer">static files on GitHub Pages</a>. No fancy server. No database. No login cloud of your notes to steal. That makes the usual “hack the app server” path harder.</p>
+          <p>Notes, Calendar, BP, Calc, the games, and this website are <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/about-github-pages" rel="noopener noreferrer">static files on GitHub Pages</a>. No database. No login cloud of your notes to steal. Transport is the exception: the public map uses a small helper for the shared password and the live feeds. That helper can see the lookups you turn on.</p>
           <p>Open source means the code is public, so sneaky changes can show up in git. It does <strong>not</strong> mean “lots safer” by itself. Publishing the code only helps if someone actually looks. It does not stop a bad update from going live.</p>
           <p>Static hosting also does <strong>not</strong> cancel the Privacy Guides worry. If someone controls the hosting account, they can still publish bad files. Security people treat that account like a <a href="https://scs.owasp.org/handbooks/02-dns-hosting-security/part5-hosting-and-web-presence/" rel="noopener noreferrer">signing key</a>. A bad update can also stick a lasting <a href="https://www.chromium.org/Home/chromium-security/security-faq/service-worker-security-faq/" rel="noopener noreferrer">service worker</a> on your device until you clear it.</p>
           <p>Short version: static + local + no accounts makes the worst case harder and less worth attacking. It is not “safe because static.”</p>
@@ -177,11 +177,11 @@
     </div>
       </div>
       <div class="foot-bottom">
-        <p class="foot-legal"><span class="foot-legal__mark" aria-hidden="true">©</span><span class="foot-legal__text">2026 Seclusa · <a href="../COPYING.txt">GPL-3.0</a> · <span class="foot-ver">v33</span></span></p>
+        <p class="foot-legal"><span class="foot-legal__mark" aria-hidden="true">©</span><span class="foot-legal__text">2026 Seclusa · <a href="../COPYING.txt">GPL-3.0</a> · <span class="foot-ver">v34</span></span></p>
         <p class="foot-credit">Made with ❤️ 🇬🇧</p>
       </div>
     </div>
   </footer>
-  <script src="../js/site.js?v=33"></script>
+  <script src="../js/site.js?v=34"></script>
 </body>
 </html>

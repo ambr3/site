@@ -51,10 +51,11 @@ html="$ROOT/index.html"
 
 if grep -q 'id="cat-daily"' "$html" && grep -q '>Daily apps<' "$html" \
   && grep -q 'id="cat-games"' "$html" && grep -q '>Games<' "$html" \
+  && grep -q 'id="cat-live"' "$html" && grep -q 'id="cat-live">Live &amp; network<' "$html" \
   && grep -q 'id="cat-archive"' "$html" && grep -q '>Archive<' "$html"; then
-  ok "store has Daily apps, Games, and Archive categories"
+  ok "store has Daily apps, Games, Live & network, and Archive categories"
 else
-  bad "store missing Daily apps / Games / Archive category headings"
+  bad "store missing Daily apps / Games / Live & network / Archive category headings"
 fi
 
 if [[ -f "$ROOT/policy/index.html" ]] \
@@ -104,6 +105,7 @@ declare -A repo=(
   [tds]="seclusa-tds"
   [pyramid]="seclusa-pyramid"
   [games]="games"
+  [transport]="transport"
 )
 declare -A label=(
   [weather]="Seclusa Weather"
@@ -118,9 +120,10 @@ declare -A label=(
   [tds]="Seclusa TDS"
   [pyramid]="Seclusa Pyramid"
   [games]="Seclusa Games"
+  [transport]="Seclusa Transport"
 )
 
-for key in weather notes calendar bp calc blocks klondike munch word tds pyramid games; do
+for key in weather notes calendar bp calc blocks klondike munch word tds pyramid games transport; do
   r="${repo[$key]}"
   name="${label[$key]}"
   if grep -A6 "<h2>${name}</h2>" "$html" | grep -q "href=\"https://github.com/ambr3/${r}\"[^>]*>Repo/Source</a>"; then
@@ -143,13 +146,14 @@ else
 fi
 
 daily_html="$(sed -n '/id="cat-daily"/,/id="cat-games"/p' "$html")"
-games_html="$(sed -n '/id="cat-games"/,/id="cat-archive"/p' "$html")"
+games_html="$(sed -n '/id="cat-games"/,/id="cat-live"/p' "$html")"
+live_html="$(sed -n '/id="cat-live"/,/id="cat-archive"/p' "$html")"
 archive_html="$(sed -n '/id="cat-archive"/,/<\/main>/p' "$html")"
 
 check_cat_count() {
   local id="$1" block="$2"
   local label_n actual_n
-  label_n="$(grep -oE '<p class="app-cat__count">[0-9]+ apps' <<<"$block" | head -1 | grep -oE '[0-9]+')"
+  label_n="$(grep -oE '<p class="app-cat__count">[0-9]+ apps?' <<<"$block" | head -1 | grep -oE '[0-9]+')"
   actual_n="$(grep -c '<article class="app-tile">' <<<"$block" || true)"
   if [[ -n "$label_n" && "$label_n" == "$actual_n" ]]; then
     ok "${id} count (${label_n}) matches tile count"
@@ -160,6 +164,7 @@ check_cat_count() {
 
 check_cat_count "cat-daily" "$daily_html"
 check_cat_count "cat-games" "$games_html"
+check_cat_count "cat-live" "$live_html"
 check_cat_count "cat-archive" "$archive_html"
 
 if grep -q "<h2>Seclusa Games</h2>" <<<"$archive_html" \
@@ -176,10 +181,26 @@ else
   bad "store should not list standalone Seclusa Convert"
 fi
 
-if ! grep -qi "ambr3\.github\.io/transport" "$html"; then
-  ok "store does not list personal transport app"
+if grep -q "<h2>Seclusa Transport</h2>" <<<"$live_html" \
+  && ! grep -q "<h2>Seclusa Transport</h2>" <<<"$daily_html" \
+  && ! grep -q "<h2>Seclusa Transport</h2>" <<<"$games_html" \
+  && ! grep -q "<h2>Seclusa Transport</h2>" <<<"$archive_html"; then
+  ok "Seclusa Transport is in Live & network only"
 else
-  bad "store should not list personal transport app"
+  bad "Seclusa Transport should appear only in Live & network"
+fi
+
+if grep -A18 "<h2>Seclusa Transport</h2>" "$html" | grep -q 'href="https://ambr3.github.io/transport/"' \
+  && grep -A18 "<h2>Seclusa Transport</h2>" "$html" | grep -q 'href="https://github.com/ambr3/transport"'; then
+  ok "store tile Seclusa Transport has Open and Repo/Source links"
+else
+  bad "store tile Seclusa Transport should link to Pages and GitHub"
+fi
+
+if [[ -f "$ROOT/icons/transport-glyph.png" ]]; then
+  ok "transport-glyph.png exists"
+else
+  bad "missing icons/transport-glyph.png"
 fi
 
 if grep -A18 "<h2>Seclusa TDS</h2>" "$html" | grep -q 'href="https://ambr3.github.io/seclusa-tds/"' \

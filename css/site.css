@@ -816,6 +816,14 @@ html[data-theme="light"] .hero-lockup__tag span {
   padding-bottom: 0;
 }
 
+.app-cat--live .app-cat__head {
+  border-bottom-color: color-mix(in srgb, var(--accent) 42%, var(--line-strong));
+}
+
+.app-cat--live .app-cat__title {
+  color: color-mix(in srgb, var(--paper) 90%, var(--accent));
+}
+
 .app-cat--archive .app-cat__title {
   color: var(--fog);
 }
@@ -1269,6 +1277,7 @@ a.app-launch:hover {
 .app-icon--tds { --glyph: url("../icons/tds-glyph.png"); }
 .app-icon--bp { --glyph: url("../icons/blood-pressure-glyph.png"); }
 .app-icon--calc { --glyph: url("../icons/calc-glyph.png"); }
+.app-icon--transport { --glyph: url("../icons/transport-glyph.png"); }
 
 .app-copy {
   display: flex;

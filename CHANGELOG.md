@@ -2,6 +2,13 @@
 
 All notable changes to **SeclusaSite**.
 
+## 34 — 2026-12-15
+
+### Changed
+- Added **Live & network** store category with **Seclusa Transport** (honest network copy; separate from local-first Daily apps and Games)
+- Privacy, About, and README note Transport’s helper and live feeds; Weather stays a named Open-Meteo call inside Daily apps
+- Asset and service-worker cache version 34
+
 ## 33 — 2026-12-15
 
 ### Changed
