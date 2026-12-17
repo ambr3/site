@@ -2,6 +2,13 @@
 
 All notable changes to **SeclusaSite**.
 
+## 35 — 2026-12-17
+
+### Changed
+- Moved **Seclusa Munch** from Games to Archive (Games 4 apps, Archive 3 apps)
+- Archive tiles carry a diagonal **ARCHIVED** stamp
+- Asset and service-worker cache version 35
+
 ## 34 — 2026-12-15
 
 ### Changed

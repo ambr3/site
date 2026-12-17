@@ -832,6 +832,29 @@ html[data-theme="light"] .hero-lockup__tag span {
   border-style: dashed;
 }
 
+.app-cat--archive .app-tile {
+  position: relative;
+}
+
+/* Diagonal ARCHIVED stamp across each archived tile (clicks pass through). */
+.app-cat--archive .app-tile::after {
+  content: "Archived";
+  position: absolute;
+  top: 42%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-12deg);
+  padding: 0.05rem 0.6rem;
+  border: 3px solid color-mix(in srgb, var(--accent) 62%, transparent);
+  border-radius: 6px;
+  color: color-mix(in srgb, var(--accent) 62%, transparent);
+  font-size: 1.4rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
 .app-cat--archive .app-launch {
   opacity: 0.82;
   transition: opacity 0.2s var(--ease);

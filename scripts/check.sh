@@ -169,10 +169,12 @@ check_cat_count "cat-archive" "$archive_html"
 
 if grep -q "<h2>Seclusa Games</h2>" <<<"$archive_html" \
   && grep -q "<h2>Seclusa Pyramid</h2>" <<<"$archive_html" \
-  && ! grep -q "<h2>Seclusa Pyramid</h2>" <<<"$games_html"; then
-  ok "Archive lists Seclusa Pyramid and Seclusa Games (not in Games)"
+  && grep -q "<h2>Seclusa Munch</h2>" <<<"$archive_html" \
+  && ! grep -q "<h2>Seclusa Pyramid</h2>" <<<"$games_html" \
+  && ! grep -q "<h2>Seclusa Munch</h2>" <<<"$games_html"; then
+  ok "Archive lists Seclusa Pyramid, Seclusa Munch and Seclusa Games (not in Games)"
 else
-  bad "Seclusa Pyramid and Seclusa Games should be in Archive only"
+  bad "Seclusa Pyramid, Seclusa Munch and Seclusa Games should be in Archive only"
 fi
 
 if ! grep -q "<h2>Seclusa Convert</h2>" "$html"; then
