@@ -19,7 +19,7 @@ site_v="$(sed -n 's/^const V = "\([^"]*\)";/\1/p' "$ROOT/sw.js" | head -1)"
 if [[ -z "$site_v" ]]; then
   bad "could not read V from sw.js"
 else
-  for f in "$ROOT/index.html" "$ROOT/offline.html" "$ROOT/about/index.html" "$ROOT/privacy/index.html" "$ROOT/policy/index.html" "$ROOT/wallpapers/index.html"; do
+  for f in "$ROOT/index.html" "$ROOT/offline.html" "$ROOT/about/index.html" "$ROOT/privacy/index.html" "$ROOT/policy/index.html" "$ROOT/wallpapers/index.html" "$ROOT/tools/index.html" "$ROOT/tools/letter/index.html"; do
     if grep -q "?v=${site_v}" "$f" && grep -qE "data-site-v=\"${site_v}\"|foot-ver\">v${site_v}|theme-boot.js\\?v=${site_v}" "$f"; then
       ok "version ${site_v} in $(basename "$(dirname "$f")")/$(basename "$f")"
     elif grep -q "?v=${site_v}" "$f"; then
@@ -58,12 +58,19 @@ else
   bad "store missing Daily apps / Games / Live & network / Archive category headings"
 fi
 
-if [[ -f "$ROOT/policy/index.html" ]] \
-  && grep -q 'href="policy/"' "$html" \
-  && ! sed -n '/<nav class="site-nav"/,/<\/nav>/p' "$html" | grep -q 'policy/'; then
-  ok "Policy checker page exists and is linked from footer only"
+if [[ -f "$ROOT/tools/index.html" ]] \
+  && [[ -f "$ROOT/tools/letter/index.html" ]] \
+  && [[ -f "$ROOT/policy/index.html" ]] \
+  && grep -q 'href="tools/"' "$html" \
+  && sed -n '/<nav class="site-nav"/,/<\/nav>/p' "$html" | grep -q 'href="tools/"' \
+  && ! sed -n '/<nav class="site-nav"/,/<\/nav>/p' "$html" | grep -q 'policy/' \
+  && grep -q 'href="../policy/"' "$ROOT/tools/index.html" \
+  && grep -q 'href="letter/"' "$ROOT/tools/index.html" \
+  && grep -q 'hosted on GitHub' "$ROOT/tools/letter/index.html" \
+  && grep -q 'personal letters or sensitive letters' "$ROOT/tools/letter/index.html"; then
+  ok "Tools tab exists, Policy checker lives under Tools, Letter check warns about GitHub hosting"
 else
-  bad "Policy checker should exist at policy/ and be linked from footer only"
+  bad "Tools tab should sit in the nav, link Policy checker and Letter check, and warn about GitHub hosting"
 fi
 
 if [[ -f "$ROOT/wallpapers/index.html" ]] \
@@ -227,7 +234,7 @@ else
   ok "no global a/s shortcuts in site.js"
 fi
 
-for f in "$ROOT/index.html" "$ROOT/offline.html" "$ROOT/about/index.html" "$ROOT/privacy/index.html" "$ROOT/policy/index.html" "$ROOT/wallpapers/index.html"; do
+for f in "$ROOT/index.html" "$ROOT/offline.html" "$ROOT/about/index.html" "$ROOT/privacy/index.html" "$ROOT/policy/index.html" "$ROOT/wallpapers/index.html" "$ROOT/tools/index.html" "$ROOT/tools/letter/index.html"; do
   if grep -q 'data-theme-opt="system"' "$f" && grep -q 'data-theme-opt="light"' "$f" && grep -q 'data-theme-opt="dark"' "$f"; then
     ok "theme sheet in ${f#"$ROOT"/}"
   else

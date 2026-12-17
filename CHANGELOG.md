@@ -2,6 +2,16 @@
 
 All notable changes to **SeclusaSite**.
 
+## 36 — 2026-12-17
+
+### Changed
+- Footer **Tools I use** row with official Grok Build and OpenCode logos
+- About me notes **Written by a human**
+- **Tools** tab beside About, with Policy checker moved there and a local Letter check that shows a style percentage, not a yes or no
+- Letter check warns that the site is hosted on GitHub and pasting personal or sensitive letters is highly not recommended
+- About notes that the Grok Build and OpenCode footer marks are used only to say which tools I use, and are not an endorsement
+- Asset and service-worker cache version 36
+
 ## 35 — 2026-12-17
 
 ### Changed

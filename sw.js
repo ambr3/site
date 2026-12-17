@@ -1,6 +1,6 @@
-const CACHE = "seclusa-site-v35";
+const CACHE = "seclusa-site-v36";
 const BASE = self.location.pathname.replace(/\/[^/]*$/, "/");
-const V = "35";
+const V = "36";
 
 /**
  * Whether a URL is one this worker is allowed to keep a copy of.
@@ -52,6 +52,10 @@ const PRECACHE = [
   BASE + "privacy/",
   BASE + "policy/",
   BASE + "policy/index.html",
+  BASE + "tools/",
+  BASE + "tools/index.html",
+  BASE + "tools/letter/",
+  BASE + "tools/letter/index.html",
   BASE + "wallpapers/",
   BASE + "wallpapers/index.html",
   BASE + "css/site.css?v=" + V,
@@ -60,6 +64,9 @@ const PRECACHE = [
   BASE + "policy/css/policy.css?v=" + V,
   BASE + "policy/js/policy.js?v=" + V,
   BASE + "policy/js/page.js?v=" + V,
+  BASE + "tools/letter/css/letter.css?v=" + V,
+  BASE + "tools/letter/js/letter.js?v=" + V,
+  BASE + "tools/letter/js/page.js?v=" + V,
   BASE + "wallpapers/css/wallpapers.css?v=" + V,
   BASE + "wallpapers/js/wallpapers.js?v=" + V,
 
@@ -82,6 +89,10 @@ const PRECACHE = [
   BASE + "icons/email.svg",
   BASE + "icons/github.svg",
   BASE + "icons/matrix.svg",
+  BASE + "icons/grok-build-lockup-black.svg",
+  BASE + "icons/grok-build-lockup-white.svg",
+  BASE + "icons/opencode-wordmark-light.svg",
+  BASE + "icons/opencode-wordmark-dark.svg",
   BASE + "fonts/CascadiaMono.ttf",
 ];
 

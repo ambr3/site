@@ -445,6 +445,63 @@ html[data-theme="light"] .site-nav .brand:hover .brand-mark {
   display: block;
 }
 
+.foot-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem 1.1rem;
+}
+
+.foot-tools__label {
+  margin: 0;
+  color: var(--fog);
+}
+
+.foot-tools__marks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.35rem;
+}
+
+.foot-tools__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2rem;
+}
+
+.foot-tools__logo {
+  display: block;
+  width: auto;
+  height: 1.5rem;
+}
+
+/* OpenCode's artwork fills its box. Grok Build has padding, so a shorter
+   box makes the two marks the same height. Aspect ratio stays intact. */
+.foot-tools__logo--opencode {
+  height: 1.125rem;
+}
+
+.foot-tools__logo--light {
+  display: none;
+}
+
+html[data-theme="light"] .foot-tools__logo--dark {
+  display: none;
+}
+
+html[data-theme="light"] .foot-tools__logo--light {
+  display: block;
+}
+
+.about-human {
+  margin: -0.35rem 0 1rem;
+  font-family: var(--mono);
+  font-size: 1rem;
+  letter-spacing: 0.02em;
+  color: var(--amber);
+}
+
 @media (max-width: 640px) {
   .site-footer {
     padding: 1.5rem 1rem 2rem;
@@ -1513,6 +1570,49 @@ html[data-theme="light"] .install-tip {
   html:not([data-theme="dark"]) .install-tip {
     background: color-mix(in srgb, var(--accent) 12%, #fff);
   }
+}
+
+/* Tools hub */
+.tool-pick {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+  padding: 0 0 2.5rem;
+}
+.tool-card {
+  display: block;
+  padding: 1.15rem 1.2rem 1.25rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--panel);
+  color: var(--paper);
+  text-decoration: none;
+}
+.tool-card:hover,
+.tool-card:focus-visible {
+  border-color: var(--accent);
+  background: var(--panel-2);
+  text-decoration: none;
+}
+.tool-card__kicker {
+  margin: 0 0 0.35rem;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--amber);
+}
+.tool-card h2 {
+  margin: 0 0 0.4rem;
+  font-size: 1.35rem;
+  letter-spacing: -0.02em;
+}
+.tool-card p {
+  margin: 0;
+  color: var(--fog);
+  font-family: var(--mono);
+  font-size: 0.82rem;
+  line-height: 1.45;
 }
 
 /* Offline map */
