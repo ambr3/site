@@ -2,6 +2,13 @@
 
 All notable changes to **SeclusaSite**.
 
+## 38 — 2026-12-21
+
+### Changed
+- New install guide page for every device
+- Install tip on Home is now a link to the guide
+- Asset and service-worker cache version 38
+
 ## 37 — 2026-12-21
 
 ### Changed

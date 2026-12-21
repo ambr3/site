@@ -19,7 +19,7 @@ site_v="$(sed -n 's/^const V = "\([^"]*\)";/\1/p' "$ROOT/sw.js" | head -1)"
 if [[ -z "$site_v" ]]; then
   bad "could not read V from sw.js"
 else
-  for f in "$ROOT/index.html" "$ROOT/offline.html" "$ROOT/about/index.html" "$ROOT/privacy/index.html" "$ROOT/policy/index.html" "$ROOT/wallpapers/index.html" "$ROOT/tools/index.html" "$ROOT/tools/letter/index.html"; do
+  for f in "$ROOT/index.html" "$ROOT/offline.html" "$ROOT/about/index.html" "$ROOT/install/index.html" "$ROOT/privacy/index.html" "$ROOT/policy/index.html" "$ROOT/wallpapers/index.html" "$ROOT/tools/index.html" "$ROOT/tools/letter/index.html"; do
     if grep -q "?v=${site_v}" "$f" && grep -qE "data-site-v=\"${site_v}\"|foot-ver\">v${site_v}|theme-boot.js\\?v=${site_v}" "$f"; then
       ok "version ${site_v} in $(basename "$(dirname "$f")")/$(basename "$f")"
     elif grep -q "?v=${site_v}" "$f"; then
@@ -98,6 +98,15 @@ while IFS= read -r ref; do
 done < <(grep -oE '(full|thumbs)/[0-9a-zA-Z._-]+' "$ROOT/wallpapers/index.html" | sort -u)
 if [[ "$wall_missing" -eq 0 ]]; then
   ok "all wallpaper full/thumb assets exist on disk"
+fi
+
+if [[ -f "$ROOT/install/index.html" ]] \
+  && grep -q 'href="install/"' "$html" \
+  && grep -q 'BASE + "install/"' "$ROOT/sw.js" \
+  && grep -q 'ambr3.github.io/site/install/' "$ROOT/sitemap.xml"; then
+  ok "install guide exists, linked from install tip, precached and in sitemap"
+else
+  bad "install/ guide should exist, be linked from index.html, precached in sw.js and listed in sitemap.xml"
 fi
 
 if [[ ! -d "$ROOT/check" ]] && ! grep -q 'Privacy check' "$html"; then
@@ -244,7 +253,7 @@ else
   ok "no global a/s shortcuts in site.js"
 fi
 
-for f in "$ROOT/index.html" "$ROOT/offline.html" "$ROOT/about/index.html" "$ROOT/privacy/index.html" "$ROOT/policy/index.html" "$ROOT/wallpapers/index.html" "$ROOT/tools/index.html" "$ROOT/tools/letter/index.html"; do
+for f in "$ROOT/index.html" "$ROOT/offline.html" "$ROOT/about/index.html" "$ROOT/install/index.html" "$ROOT/privacy/index.html" "$ROOT/policy/index.html" "$ROOT/wallpapers/index.html" "$ROOT/tools/index.html" "$ROOT/tools/letter/index.html"; do
   if grep -q 'data-theme-opt="system"' "$f" && grep -q 'data-theme-opt="light"' "$f" && grep -q 'data-theme-opt="dark"' "$f"; then
     ok "theme sheet in ${f#"$ROOT"/}"
   else

@@ -1517,6 +1517,36 @@ html.js .hero-lockup__rule {
   font-size: 0.86rem;
   line-height: 1.45;
 }
+a.install-tip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem 1rem;
+  border: 1px solid var(--line-strong);
+  border-left: 3px solid var(--accent);
+  text-decoration: none;
+  transition: border-color 0.2s var(--ease), background-color 0.2s var(--ease);
+}
+a.install-tip:hover,
+a.install-tip:focus-visible {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  outline: none;
+}
+a.install-tip:focus-visible {
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 45%, transparent);
+}
+.install-tip__cta {
+  color: var(--accent);
+  font-weight: 600;
+  white-space: nowrap;
+}
+a.install-tip:hover .install-tip__cta,
+a.install-tip:focus-visible .install-tip__cta {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 .install-tip strong { color: var(--paper); font-weight: 600; }
 
 /* Icon lift on tile hover (no screenshots needed) */
@@ -1571,6 +1601,141 @@ html[data-theme="light"] .install-tip {
   html:not([data-theme="dark"]) .install-tip {
     background: color-mix(in srgb, var(--accent) 12%, #fff);
   }
+  html:not([data-theme="dark"]) a.install-tip:hover,
+  html:not([data-theme="dark"]) a.install-tip:focus-visible {
+    background: color-mix(in srgb, var(--accent) 20%, #fff);
+  }
+}
+html[data-theme="light"] a.install-tip:hover,
+html[data-theme="light"] a.install-tip:focus-visible {
+  background: color-mix(in srgb, var(--accent) 20%, #fff);
+}
+
+/* Install guide */
+.install-back {
+  display: inline-block;
+  margin: 0 0 1rem;
+  color: var(--accent);
+  font-family: var(--mono);
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.install-back:hover,
+.install-back:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.install-jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0 0 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+.install-jump a {
+  display: inline-block;
+  padding: 0.45rem 0.85rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  color: var(--paper);
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 0.2s var(--ease), color 0.2s var(--ease);
+}
+.install-jump a:hover,
+.install-jump a:focus-visible {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.install-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1rem;
+  padding: 0 0 1.5rem;
+}
+.install-card {
+  padding: 1.2rem 1.25rem 1.3rem;
+  border: 1px solid var(--line-strong);
+  border-top: 3px solid var(--accent);
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--panel) 82%, transparent);
+  color: var(--paper);
+  font-size: 0.96rem;
+  line-height: 1.55;
+  scroll-margin-top: calc(var(--nav-h) + 1rem);
+}
+.install-card h2 {
+  margin: 0 0 0.25rem;
+  font-family: var(--display);
+  font-size: 1.25rem;
+  letter-spacing: -0.02em;
+}
+.install-card__where {
+  margin: 0 0 0.9rem;
+  color: var(--fog);
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.install-card h3 {
+  margin: 1rem 0 0.5rem;
+  color: var(--amber);
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.install-card h3:first-of-type { margin-top: 0; }
+.install-steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+.install-steps li {
+  position: relative;
+  margin: 0 0 0.55rem;
+  padding-left: 2.2rem;
+  counter-increment: step;
+}
+.install-steps li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 0.05rem;
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+.install-steps strong,
+.install-card strong { color: var(--paper); font-weight: 700; }
+.install-note {
+  margin: 0.85rem 0 0;
+  padding: 0.6rem 0.75rem;
+  border-left: 3px solid var(--amber);
+  border-radius: 0 8px 8px 0;
+  background: color-mix(in srgb, var(--amber) 10%, transparent);
+  color: var(--paper);
+  font-size: 0.9rem;
+}
+.install-card--wide { grid-column: 1 / -1; }
+.install-card p { margin: 0 0 0.6rem; }
+.install-card p:last-child { margin-bottom: 0; }
+.install-foot { padding: 0 0 2.5rem; }
+@media (max-width: 640px) {
+  .install-grid { grid-template-columns: 1fr; }
 }
 
 /* Tools hub */
