@@ -1358,6 +1358,7 @@ a.app-launch:hover {
 .app-icon--bp { --glyph: url("../icons/blood-pressure-glyph.png"); }
 .app-icon--calc { --glyph: url("../icons/calc-glyph.png"); }
 .app-icon--transport { --glyph: url("../icons/transport-glyph.png"); }
+.app-icon--office { --glyph: url("../icons/office-glyph.png"); }
 
 .app-copy {
   display: flex;
@@ -1613,6 +1614,12 @@ html[data-theme="light"] .install-tip {
   font-family: var(--mono);
   font-size: 0.82rem;
   line-height: 1.45;
+}
+.tool-card__flag {
+  display: block;
+  margin-top: 0.55rem;
+  color: var(--amber);
+  font-weight: 700;
 }
 
 /* Offline map */

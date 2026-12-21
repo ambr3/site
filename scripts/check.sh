@@ -67,8 +67,16 @@ if [[ -f "$ROOT/tools/index.html" ]] \
   && grep -q 'href="../policy/"' "$ROOT/tools/index.html" \
   && grep -q 'href="letter/"' "$ROOT/tools/index.html" \
   && grep -q 'hosted on GitHub' "$ROOT/tools/letter/index.html" \
-  && grep -q 'personal letters or sensitive letters' "$ROOT/tools/letter/index.html"; then
-  ok "Tools tab exists, Policy checker lives under Tools, Letter check warns about GitHub hosting"
+  && grep -q 'personal letters or sensitive letters' "$ROOT/tools/letter/index.html" \
+  && grep -q 'exp-warn' "$ROOT/tools/letter/index.html" \
+  && grep -q 'Experimental' "$ROOT/tools/letter/index.html" \
+  && grep -q 'Still being trained' "$ROOT/tools/letter/index.html" \
+  && grep -q '<dialog class="exp-prompt"' "$ROOT/tools/letter/index.html" \
+  && grep -q 'very early experimental stages' "$ROOT/tools/letter/index.html" \
+  && grep -q 'Only use it for testing' "$ROOT/tools/letter/index.html" \
+  && grep -q 'showModal' "$ROOT/tools/letter/js/page.js" \
+  && ! grep -q 'Dave is still training' "$ROOT/tools/letter/index.html"; then
+  ok "Tools tab exists, Policy checker lives under Tools, Letter check warns GitHub + experimental + testing-only prompt"
 else
   bad "Tools tab should sit in the nav, link Policy checker and Letter check, and warn about GitHub hosting"
 fi
@@ -113,6 +121,7 @@ declare -A repo=(
   [pyramid]="seclusa-pyramid"
   [games]="games"
   [transport]="transport"
+  [office]="seclusa-wordpad"
 )
 declare -A label=(
   [weather]="Seclusa Weather"
@@ -128,9 +137,10 @@ declare -A label=(
   [pyramid]="Seclusa Pyramid"
   [games]="Seclusa Games"
   [transport]="Seclusa Transport"
+  [office]="Seclusa WordPad"
 )
 
-for key in weather notes calendar bp calc blocks klondike munch word tds pyramid games transport; do
+for key in weather notes calendar bp calc blocks klondike munch word tds pyramid games transport office; do
   r="${repo[$key]}"
   name="${label[$key]}"
   if grep -A6 "<h2>${name}</h2>" "$html" | grep -q "href=\"https://github.com/ambr3/${r}\"[^>]*>Repo/Source</a>"; then

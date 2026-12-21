@@ -26,18 +26,41 @@
     { id: "seamless", label: "Stock adjective", weight: 6, re: /\bseamless(?:ly)?\b/i },
     { id: "comprehensive", label: "Stock adjective", weight: 4, re: /\bcomprehensive\b/i },
     { id: "foster", label: "Stock verb", weight: 4, re: /\bfoster(?:s|ing)?\b/i },
-    { id: "first-foremost", label: "Stock list", weight: 8, re: /first and foremost/i }
+    { id: "first-foremost", label: "Stock list", weight: 8, re: /first and foremost/i },
+    { id: "writing-to", label: "Formal opener", weight: 10, re: /\bi am writing to\b/i },
+    { id: "respectfully", label: "Formal opener", weight: 8, re: /\brespectfully (?:propose|request|submit|write)\b/i },
+    { id: "thank-considering", label: "Formal close", weight: 10, re: /thank you for considering (?:this|the)/i },
+    { id: "at-present", label: "Formal aside", weight: 7, re: /\bat present\b/i },
+    { id: "for-that-reason", label: "Formal link", weight: 7, re: /\bfor (?:that|this) reason\b/i },
+    { id: "recognize-that", label: "Formal aside", weight: 8, re: /\bi recogni[sz]e that\b/i },
+    { id: "appreciate-opportunity", label: "Formal close", weight: 8, re: /\bi would appreciate the opportunity\b/i },
+    { id: "glad-to-help", label: "Formal close", weight: 6, re: /\bi would (?:also )?be glad to\b/i },
+    { id: "practical-way", label: "Proposal phrase", weight: 6, re: /\boffer a practical way\b/i },
+    { id: "important-resource", label: "Proposal phrase", weight: 5, re: /\ban important resource\b/i },
+    { id: "upcoming-meeting", label: "Proposal phrase", weight: 5, re: /\ban upcoming meeting\b/i },
+    { id: "without-requiring", label: "Proposal phrase", weight: 6, re: /without requiring a (?:major|significant) change/i }
   ];
 
   var LINK_WORDS = /\b(?:moreover|furthermore|additionally|however|therefore|consequently|ultimately|overall)\b/gi;
+  var CONTRACTIONS = /\b(?:don't|won't|can't|couldn't|wouldn't|shouldn't|isn't|aren't|wasn't|weren't|haven't|hasn't|hadn't|i'm|i've|i'll|we're|we've|we'll|they're|you're|you've|you'll|it's|that's|there's|who's|let's)\b/gi;
 
   var SAMPLE = [
-    "I hope this letter finds you well. I wanted to reach out to express my sincere gratitude for your continued support.",
-    "In today's fast-paced world, it is important to note that clear communication plays a vital role in fostering trust.",
-    "Moreover, I would like to highlight several key points. Furthermore, a comprehensive plan will deliver a seamless experience.",
-    "Please do not hesitate to reach out if you require any additional information.",
-    "In conclusion, rest assured that your concerns will be addressed promptly."
-  ].join(" ");
+    "Dear Members of the Community Council,",
+    "",
+    "I am writing to respectfully propose extending the opening hours of the Maple Street Public Library on one evening each week. The library is an important resource for residents of all ages, and a later closing time could make it easier for people with work, school, and caregiving commitments to use its services.",
+    "",
+    "At present, many residents are unable to visit during the day. Students may need a quiet place to study after classes, while people who work standard daytime hours may have little opportunity to borrow materials, use public computers, or seek assistance from library staff. Keeping the library open later on one weekday would offer a practical way to serve these residents without requiring a major change to the regular schedule.",
+    "",
+    "I recognize that extending hours would require consideration of staffing, building costs, and community demand. For that reason, the council might begin with a limited trial—for example, keeping the library open one additional evening per week for a few months. Attendance could be recorded, and visitors could be invited to complete a brief survey. This would give the council useful information before deciding whether to make the change permanent.",
+    "",
+    "The library already contributes greatly to the community by providing access to books, technology, learning materials, and public programs. A modest extension of its hours could help more residents benefit from these services. It may also create a welcoming place for students and families to spend time in a safe, quiet environment.",
+    "",
+    "Thank you for considering this proposal. I would appreciate the opportunity for the council to discuss the idea at an upcoming meeting. I would also be glad to help gather feedback from local residents if that would be useful.",
+    "",
+    "Yours sincerely,",
+    "",
+    "Jordan Lee"
+  ].join("\n");
 
   function wordsOf(text) {
     return String(text || "").toLowerCase().match(/[a-z0-9']+/g) || [];
@@ -149,13 +172,54 @@
       });
     }
 
+    var formalOpener = /^\s*dear\s+[^,\n]{3,120},/i.test(text);
+    var formalClose = /\b(?:yours sincerely|yours faithfully|kind regards|respectfully submitted)\b/i.test(text);
+    if (formalOpener && formalClose) {
+      hits.push({
+        id: "formal-letter-shape",
+        severity: "warn",
+        label: "Full formal letter",
+        explain: "Opens with Dear … and signs off formally. AI draft letters often follow this shape.",
+        snippet: "Dear … + formal sign-off"
+      });
+    }
+
+    var paras = String(text).split(/\n\s*\n/).map(function (p) { return p.trim(); }).filter(Boolean);
+    if (paras.length >= 4 && words.length >= 180) {
+      var paraLens = paras.map(function (p) { return wordsOf(p).length; });
+      var paraSpread = variation(paraLens);
+      if (paraSpread.cv < 0.55 && paraSpread.mean >= 45 && paraSpread.mean <= 120) {
+        hits.push({
+          id: "even-paragraphs",
+          severity: "warn",
+          label: "Even paragraphs",
+          explain: "The paragraphs are close in size. Polished draft letters often look like this.",
+          snippet: paras.length + " paragraphs, size variation " + paraSpread.cv.toFixed(2)
+        });
+      }
+    }
+
+    var contractions = text.match(CONTRACTIONS) || [];
+    if (words.length >= 120 && contractions.length <= 1 && (phraseScore >= 12 || formalOpener)) {
+      hits.push({
+        id: "few-contractions",
+        severity: "warn",
+        label: "Almost no contractions",
+        explain: "Long letter with don't, I'll and similar mostly absent. Drafts often avoid them.",
+        snippet: contractions.length + " contraction(s) in " + words.length + " words"
+      });
+    }
+
     var score = 6;
-    score += Math.min(48, phraseScore);
+    score += Math.min(56, phraseScore);
     if (lengths.length >= 5 && spread.cv < 0.28) score += 16;
     else if (lengths.length >= 5 && spread.cv < 0.4) score += 8;
     else if (lengths.length >= 4 && spread.cv > 0.7) score -= 14;
     if (links.length >= 4) score += 12;
     else if (links.length >= 2) score += 6;
+    if (formalOpener && formalClose) score += 6;
+    if (hits.some(function (h) { return h.id === "even-paragraphs"; })) score += 8;
+    if (hits.some(function (h) { return h.id === "few-contractions"; })) score += 6;
 
     var percent = clamp(score);
     var summary;

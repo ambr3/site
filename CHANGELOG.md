@@ -2,6 +2,17 @@
 
 All notable changes to **SeclusaSite**.
 
+## 37 — 2026-12-21
+
+### Changed
+- Letter check scores formal letters more fairly
+- Letter check opens with a testing-only prompt and an experimental note
+- Letter check sample is now a real formal letter
+- Tools link stays in the nav
+- Added **Seclusa WordPad** to Daily apps (Daily apps now 6 apps)
+- App descriptions rewritten in plain English
+- Asset and service-worker cache version 37
+
 ## 36 — 2026-12-17
 
 ### Changed

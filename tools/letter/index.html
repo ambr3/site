@@ -20,17 +20,17 @@
   <meta name="twitter:title" content="Letter check | Seclusa">
   <meta name="twitter:description" content="See if a letter looks like AI wrote it. A percentage, not a yes or no. Do not paste personal or sensitive letters.">
   <meta name="twitter:image" content="https://ambr3.github.io/site/icons/social.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="../../icons/icon-192.png?v=36">
-  <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png?v=36">
-  <script src="../../js/theme-boot.js?v=36"></script>
-  <link rel="stylesheet" href="../../css/site.css?v=36">
-  <link rel="stylesheet" href="../../policy/css/policy.css?v=36">
-  <link rel="stylesheet" href="css/letter.css?v=36">
+  <link rel="icon" type="image/png" sizes="192x192" href="../../icons/icon-192.png?v=37">
+  <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png?v=37">
+  <script src="../../js/theme-boot.js?v=37"></script>
+  <link rel="stylesheet" href="../../css/site.css?v=37">
+  <link rel="stylesheet" href="../../policy/css/policy.css?v=37">
+  <link rel="stylesheet" href="css/letter.css?v=37">
 </head>
-<body data-site-v="36">
+<body data-site-v="37">
   <nav class="site-nav" aria-label="Primary">
     <a class="brand" href="../../">
-      <img class="brand-mark" src="../../icons/icon-192.png?v=36" width="40" height="40" alt="Seclusa">
+      <img class="brand-mark" src="../../icons/icon-192.png?v=37" width="40" height="40" alt="Seclusa">
     </a>
     <ul class="links">
       <li><a href="../../#apps">Apps</a></li>
@@ -58,6 +58,11 @@
     </header>
 
     <section class="policy-kit" aria-label="Letter style guess">
+      <div class="exp-warn" role="note">
+        <p class="exp-warn__title">Experimental</p>
+        <p class="exp-warn__lead">Letter check is not finished.</p>
+        <p class="exp-warn__body">Still being trained with more examples. The percentage can be wrong. Treat it as a rough guess only.</p>
+      </div>
       <div class="host-warn" role="note">
         <p class="host-warn__title">
           <svg class="host-warn__sign" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false">
@@ -125,16 +130,26 @@
         </div>
       </div>
       <div class="foot-bottom">
-        <p class="foot-legal"><span class="foot-legal__mark" aria-hidden="true">©</span><span class="foot-legal__text">2026 Seclusa · <a href="../../COPYING.txt">GPL-3.0</a> · <span class="foot-ver">v36</span></span></p>
+        <p class="foot-legal"><span class="foot-legal__mark" aria-hidden="true">©</span><span class="foot-legal__text">2026 Seclusa · <a href="../../COPYING.txt">GPL-3.0</a> · <span class="foot-ver">v37</span></span></p>
         <p class="foot-credit">Made with ❤️ 🇬🇧</p>
       </div>
     </div>
   </footer>
 
+  <dialog class="exp-prompt" id="exp-prompt" aria-labelledby="exp-prompt-title" aria-describedby="exp-prompt-body">
+    <p class="exp-prompt__tag">Experimental</p>
+    <h2 class="exp-prompt__title" id="exp-prompt-title">Testing only</h2>
+    <div id="exp-prompt-body">
+      <p class="exp-prompt__lead">Letter check is in very early experimental stages.</p>
+      <p class="exp-prompt__body">Only use it for testing. The percentage can be wrong.</p>
+    </div>
+    <button type="button" class="btn primary exp-prompt__ok" id="exp-prompt-ok" autofocus>I understand — continue for testing</button>
+  </dialog>
+
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="../../js/site.js?v=36"></script>
-  <script src="js/letter.js?v=36"></script>
-  <script src="js/page.js?v=36"></script>
+  <script src="../../js/site.js?v=37"></script>
+  <script src="js/letter.js?v=37"></script>
+  <script src="js/page.js?v=37"></script>
 </body>
 </html>

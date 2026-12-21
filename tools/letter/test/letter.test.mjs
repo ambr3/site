@@ -19,6 +19,12 @@ const HUMAN = [
   "Thursday is still a mess because the boiler keeps cutting out after ten."
 ].join(" ");
 
+test("try sample is the maple street library letter", () => {
+  assert.match(LetterGuess.SAMPLE, /Maple Street Public Library/);
+  assert.match(LetterGuess.SAMPLE, /Community Council/);
+  assert.doesNotMatch(LetterGuess.SAMPLE, /finds you well/i);
+});
+
 test("empty letter asks for text", () => {
   const r = LetterGuess.analyse("  ");
   assert.equal(r.percent, null);
@@ -43,4 +49,11 @@ test("does not claim a verdict in the summary", () => {
   const r = LetterGuess.analyse(LetterGuess.SAMPLE);
   assert.match(r.summary, /guess|person can write/i);
   assert.doesNotMatch(r.summary, /definitely|proof that/i);
+});
+
+test("formal AI proposal letter reads high with named signals", () => {
+  const r = LetterGuess.analyse(LetterGuess.SAMPLE);
+  assert.ok(r.percent >= 35, "library letter should not read low, got " + r.percent);
+  assert.ok(r.hits.length >= 4, "should name several style signals");
+  assert.match(r.summary, /guess|person can write/i);
 });

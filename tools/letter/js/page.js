@@ -93,7 +93,18 @@
     revealResult(out);
   }
 
+  function showExpPrompt() {
+    var dlg = $("exp-prompt");
+    var ok = $("exp-prompt-ok");
+    if (!dlg || !ok || typeof dlg.showModal !== "function") return;
+    ok.addEventListener("click", function () { dlg.close(); });
+    dlg.showModal();
+    ok.focus();
+  }
+
   function boot() {
+    showExpPrompt();
+
     var scanBtn = $("btn-letter-scan");
     if (scanBtn) scanBtn.addEventListener("click", renderLetter);
 
