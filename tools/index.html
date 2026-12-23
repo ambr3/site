@@ -20,32 +20,23 @@
   <meta name="twitter:title" content="Tools | Seclusa">
   <meta name="twitter:description" content="Seclusa local tools. Policy checker and letter style guess. Nothing you paste is sent.">
   <meta name="twitter:image" content="https://ambr3.github.io/site/icons/social.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="../icons/icon-192.png?v=38">
-  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png?v=38">
-  <script src="../js/theme-boot.js?v=38"></script>
-  <link rel="stylesheet" href="../css/site.css?v=38">
+  <link rel="icon" type="image/png" sizes="192x192" href="../icons/icon-192.png?v=39">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png?v=39">
+  <script src="../js/theme-boot.js?v=39"></script>
+  <link rel="stylesheet" href="../css/site.css?v=39">
 </head>
-<body data-site-v="38">
+<body data-site-v="39">
   <nav class="site-nav" aria-label="Primary">
     <a class="brand" href="../">
-      <img class="brand-mark" src="../icons/icon-192.png?v=38" width="40" height="40" alt="Seclusa">
+      <img class="brand-mark" src="../icons/icon-192.png?v=39" width="40" height="40" alt="Seclusa">
     </a>
     <ul class="links">
       <li><a href="../#apps">Apps</a></li>
+      <li><a href="../install/">Install</a></li>
       <li><a href="./" aria-current="page">Tools</a></li>
       <li><a href="../about/">About</a></li>
-      <li class="theme-menu">
-        <button type="button" class="theme-toggle" data-theme-toggle aria-expanded="false" aria-haspopup="dialog" aria-controls="theme-sheet">Theme</button>
-        <div class="theme-sheet" id="theme-sheet" data-theme-sheet role="dialog" aria-label="Theme" hidden>
-          <p class="theme-sheet__label">Mode</p>
-          <div class="theme-sheet__row" role="radiogroup" aria-label="Colour mode">
-            <button type="button" role="radio" data-theme-opt="system" aria-checked="false">System</button>
-            <button type="button" role="radio" data-theme-opt="light" aria-checked="false">Light</button>
-            <button type="button" role="radio" data-theme-opt="dark" aria-checked="false">Dark</button>
-          </div>
-        </div>
-      </li>
-    </ul>
+      <li><a href="../privacy/">Privacy</a></li>
+</ul>
   </nav>
 
   <main>
@@ -72,15 +63,35 @@
   <footer class="site-footer">
     <div class="foot-inner">
       <div class="foot-top">
-        <nav class="foot-map" aria-label="Site">
-          <a href="../#apps">Apps</a>
-          <a href="../about/">About</a>
-          <a href="../privacy/">Privacy</a>
-          <a href="./" aria-current="page">Tools</a>
-          <a href="../wallpapers/">Wallpapers</a>
-          <a href="https://github.com/ambr3" rel="noopener noreferrer">Source</a>
+        <nav class="foot-tree" aria-label="Site">
+          <div class="foot-tree__col">
+            <p class="foot-tree__head">Seclusa</p>
+            <ul>
+              <li><a href="../#apps">Apps</a></li>
+              <li><a href="../install/">Install</a></li>
+              <li><a href="../install/#fdroid">F-Droid</a></li>
+            </ul>
+          </div>
+          <div class="foot-tree__col">
+            <p class="foot-tree__head">Tools</p>
+            <ul>
+              <li><a href="../tools/">All tools</a></li>
+              <li><a href="../policy/">Policy checker</a></li>
+              <li><a href="../tools/letter/">Letter check</a></li>
+            </ul>
+          </div>
+          <div class="foot-tree__col">
+            <p class="foot-tree__head">Info</p>
+            <ul>
+              <li><a href="../about/">About</a></li>
+              <li><a href="../privacy/">Privacy</a></li>
+              <li><a href="../wallpapers/">Wallpapers</a></li>
+              <li><a href="https://github.com/ambr3" rel="noopener noreferrer">Source</a></li>
+            </ul>
+          </div>
         </nav>
-        <div class="foot-social" aria-label="Profiles">
+        <div class="foot-actions">
+          <div class="foot-social" aria-label="Profiles">
           <a class="foot-ico" href="mailto:ambr3@dav3.mailer.me" aria-label="Email" title="Email">
             <img src="../icons/email.svg" alt="" width="20" height="20">
           </a>
@@ -90,6 +101,18 @@
           <a class="foot-ico" href="https://matrix.to/#/@solair3:matrix.org" rel="noopener noreferrer" aria-label="Matrix" title="Matrix">
             <img src="../icons/matrix.svg" alt="" width="20" height="20">
           </a>
+        </div>
+          <div class="theme-menu">
+          <button type="button" class="theme-toggle" data-theme-toggle aria-expanded="false" aria-haspopup="dialog" aria-controls="theme-sheet">Theme</button>
+          <div id="theme-sheet" class="theme-sheet" data-theme-sheet role="dialog" aria-label="Theme" hidden>
+            <p class="theme-sheet__label">Mode</p>
+            <div class="theme-sheet__row" role="radiogroup" aria-label="Theme mode">
+              <button type="button" role="radio" data-theme-opt="system" aria-checked="true">System</button>
+              <button type="button" role="radio" data-theme-opt="light" aria-checked="false">Light</button>
+              <button type="button" role="radio" data-theme-opt="dark" aria-checked="false">Dark</button>
+            </div>
+          </div>
+        </div>
         </div>
       </div>
       <div class="foot-tools">
@@ -106,11 +129,11 @@
         </div>
       </div>
       <div class="foot-bottom">
-        <p class="foot-legal"><span class="foot-legal__mark" aria-hidden="true">©</span><span class="foot-legal__text">2026 Seclusa · <a href="../COPYING.txt">GPL-3.0</a> · <span class="foot-ver">v38</span></span></p>
+        <p class="foot-legal"><span class="foot-legal__mark" aria-hidden="true">©</span><span class="foot-legal__text">2026 Seclusa · <a href="../COPYING.txt">GPL-3.0</a> · <span class="foot-ver">v39</span></span></p>
         <p class="foot-credit">Made with ❤️ 🇬🇧</p>
       </div>
     </div>
   </footer>
-  <script src="../js/site.js?v=38"></script>
+  <script src="../js/site.js?v=39"></script>
 </body>
 </html>

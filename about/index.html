@@ -20,32 +20,23 @@
   <meta name="twitter:title" content="About | Seclusa">
   <meta name="twitter:description" content="ambr3 — app designer and product creator behind Seclusa PWAs. Plain talk on privacy, security, and the hard limits.">
   <meta name="twitter:image" content="https://ambr3.github.io/site/icons/social.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="../icons/icon-192.png?v=38">
-  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png?v=38">
-  <script src="../js/theme-boot.js?v=38"></script>
-  <link rel="stylesheet" href="../css/site.css?v=38">
+  <link rel="icon" type="image/png" sizes="192x192" href="../icons/icon-192.png?v=39">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png?v=39">
+  <script src="../js/theme-boot.js?v=39"></script>
+  <link rel="stylesheet" href="../css/site.css?v=39">
 </head>
-<body data-site-v="38">
+<body data-site-v="39">
   <nav class="site-nav" aria-label="Primary">
     <a class="brand" href="../">
-      <img class="brand-mark" src="../icons/icon-192.png?v=38" width="40" height="40" alt="Seclusa">
+      <img class="brand-mark" src="../icons/icon-192.png?v=39" width="40" height="40" alt="Seclusa">
     </a>
     <ul class="links">
       <li><a href="../#apps">Apps</a></li>
+      <li><a href="../install/">Install</a></li>
       <li><a href="../tools/">Tools</a></li>
       <li><a href="../about/" aria-current="page">About</a></li>
-      <li class="theme-menu">
-        <button type="button" class="theme-toggle" data-theme-toggle aria-expanded="false" aria-haspopup="dialog" aria-controls="theme-sheet">Theme</button>
-        <div class="theme-sheet" id="theme-sheet" data-theme-sheet role="dialog" aria-label="Theme" hidden>
-          <p class="theme-sheet__label">Mode</p>
-          <div class="theme-sheet__row" role="radiogroup" aria-label="Colour mode">
-            <button type="button" role="radio" data-theme-opt="system" aria-checked="false">System</button>
-            <button type="button" role="radio" data-theme-opt="light" aria-checked="false">Light</button>
-            <button type="button" role="radio" data-theme-opt="dark" aria-checked="false">Dark</button>
-          </div>
-        </div>
-      </li>
-    </ul>
+      <li><a href="../privacy/">Privacy</a></li>
+</ul>
   </nav>
 
   <main>
@@ -62,14 +53,6 @@
           <p class="about-human">Written by a human</p>
           <p>Hi, I’m an app and product creator. I love to design and make apps. My coding skills aren’t great, and in the past I’ve found it difficult to learn because I’m impatient and like to see results quickly. When I’m coding, I get bored and give up. That leads me to why I’m writing this: the software I make is heavily AI-coded. I do my best to review the code, but I’m not a software developer.</p>
           <p>Please note that I’m not apologising for doing this. I have a positive view of AI coding and really enjoy learning how to use AI to create my PWAs. For reference, I’m using Cursor. For people like me, it’s great to see our creations come to life. However, I would still avoid anything AI-coded that needs security if the creator isn’t fully reviewing the code. This is why I make PWAs that are also static. I also want to add that my apps are for friends and family, but I want them to be open source so that anyone who wants to improve them can.</p>
-        </section>
-
-        <section class="about-section">
-          <h2>Tool logos</h2>
-          <p>The Grok Build and OpenCode marks in the footer are not mine. I show them only to say I use those tools.</p>
-          <p>That does not mean they work with me, or that they endorse Seclusa.</p>
-          <p><a href="https://spacexsi.com/legal/brand-guidelines" rel="noopener noreferrer">Grok Build</a> marks belong to SpaceX Super Intelligence. I use the official files as they give them. They can take that permission back.</p>
-          <p><a href="https://opencode.ai/brand" rel="noopener noreferrer">OpenCode</a> and the OpenCode logo are trademarks of Anomaly. Same rule: the official wordmark, only to name the tool.</p>
         </section>
 
         <section class="about-section">
@@ -130,10 +113,24 @@
           <p>If something ever looked wrong: clear the site’s data, remove the PWA, and only use it again after the real site is fixed. See also <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Clear-Site-Data" rel="noopener noreferrer">Clear-Site-Data</a>.</p>
         </section>
 
+        <section class="about-section" id="android-apks">
+          <h2>Android APKs</h2>
+          <p>Calendar and Notes also come as optional Android APKs on F-Droid. They are fully AI-generated, so I do not recommend them. Why they exist and how to get them: <a href="../install/#fdroid">Install → F-Droid</a>.</p>
+        </section>
+
         <section class="about-section">
           <h2>Why Seclusa</h2>
           <p><em>Seclusa</em> means private, secluded, set apart. I design these products for myself and for anyone who wants useful tools without handing their life to a store profile or a sync server.</p>
           <p>Everything here is open source on <a href="https://github.com/ambr3" rel="noopener noreferrer">GitHub</a>. Browse the <a href="../#apps">app store</a>, install what you need, and keep your data yours.</p>
+        </section>
+
+        <section class="about-section">
+          <h2>Tool logos</h2>
+          <p>The Grok Build and OpenCode marks in the footer are not mine. I show them only to say I use those tools.</p>
+          <p>That does not mean they work with me, or that they endorse Seclusa.</p>
+          <p><a href="https://spacexsi.com/legal/brand-guidelines" rel="noopener noreferrer">Grok Build</a> marks belong to SpaceX Super Intelligence. I use the official files as they give them. They can take that permission back.</p>
+          <p><a href="https://opencode.ai/brand" rel="noopener noreferrer">OpenCode</a> and the OpenCode logo are trademarks of Anomaly. Same rule: the official wordmark, only to name the tool.</p>
+          <p>The F-Droid logo belongs to the F-Droid project. I use it only to point to my F-Droid repo.</p>
         </section>
 
         <section class="about-section">
@@ -166,15 +163,35 @@
   <footer class="site-footer">
     <div class="foot-inner">
       <div class="foot-top">
-        <nav class="foot-map" aria-label="Site">
-          <a href="../#apps">Apps</a>
-          <a href="./">About</a>
-          <a href="../privacy/">Privacy</a>
-          <a href="../tools/">Tools</a>
-          <a href="../wallpapers/">Wallpapers</a>
-          <a href="https://github.com/ambr3" rel="noopener noreferrer">Source</a>
+        <nav class="foot-tree" aria-label="Site">
+          <div class="foot-tree__col">
+            <p class="foot-tree__head">Seclusa</p>
+            <ul>
+              <li><a href="../#apps">Apps</a></li>
+              <li><a href="../install/">Install</a></li>
+              <li><a href="../install/#fdroid">F-Droid</a></li>
+            </ul>
+          </div>
+          <div class="foot-tree__col">
+            <p class="foot-tree__head">Tools</p>
+            <ul>
+              <li><a href="../tools/">All tools</a></li>
+              <li><a href="../policy/">Policy checker</a></li>
+              <li><a href="../tools/letter/">Letter check</a></li>
+            </ul>
+          </div>
+          <div class="foot-tree__col">
+            <p class="foot-tree__head">Info</p>
+            <ul>
+              <li><a href="../about/">About</a></li>
+              <li><a href="../privacy/">Privacy</a></li>
+              <li><a href="../wallpapers/">Wallpapers</a></li>
+              <li><a href="https://github.com/ambr3" rel="noopener noreferrer">Source</a></li>
+            </ul>
+          </div>
         </nav>
-<div class="foot-social" aria-label="Profiles">
+        <div class="foot-actions">
+          <div class="foot-social" aria-label="Profiles">
       <a class="foot-ico" href="mailto:ambr3@dav3.mailer.me" aria-label="Email" title="Email">
         <img src="../icons/email.svg" alt="" width="20" height="20">
       </a>
@@ -185,6 +202,18 @@
         <img src="../icons/matrix.svg" alt="" width="20" height="20">
       </a>
     </div>
+          <div class="theme-menu">
+          <button type="button" class="theme-toggle" data-theme-toggle aria-expanded="false" aria-haspopup="dialog" aria-controls="theme-sheet">Theme</button>
+          <div id="theme-sheet" class="theme-sheet" data-theme-sheet role="dialog" aria-label="Theme" hidden>
+            <p class="theme-sheet__label">Mode</p>
+            <div class="theme-sheet__row" role="radiogroup" aria-label="Theme mode">
+              <button type="button" role="radio" data-theme-opt="system" aria-checked="true">System</button>
+              <button type="button" role="radio" data-theme-opt="light" aria-checked="false">Light</button>
+              <button type="button" role="radio" data-theme-opt="dark" aria-checked="false">Dark</button>
+            </div>
+          </div>
+        </div>
+        </div>
       </div>
       <div class="foot-tools">
         <p class="foot-tools__label">Tools I use</p>
@@ -200,11 +229,11 @@
         </div>
       </div>
       <div class="foot-bottom">
-        <p class="foot-legal"><span class="foot-legal__mark" aria-hidden="true">©</span><span class="foot-legal__text">2026 Seclusa · <a href="../COPYING.txt">GPL-3.0</a> · <span class="foot-ver">v38</span></span></p>
+        <p class="foot-legal"><span class="foot-legal__mark" aria-hidden="true">©</span><span class="foot-legal__text">2026 Seclusa · <a href="../COPYING.txt">GPL-3.0</a> · <span class="foot-ver">v39</span></span></p>
         <p class="foot-credit">Made with ❤️ 🇬🇧</p>
       </div>
     </div>
   </footer>
-  <script src="../js/site.js?v=38"></script>
+  <script src="../js/site.js?v=39"></script>
 </body>
 </html>

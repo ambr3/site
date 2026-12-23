@@ -20,32 +20,23 @@
   <meta name="twitter:title" content="How to install | Seclusa">
   <meta name="twitter:description" content="How to install Seclusa apps on iPhone, iPad, Android, Windows, Mac and Linux. Plain steps, no app store, no account.">
   <meta name="twitter:image" content="https://ambr3.github.io/site/icons/social.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="../icons/icon-192.png?v=38">
-  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png?v=38">
-  <script src="../js/theme-boot.js?v=38"></script>
-  <link rel="stylesheet" href="../css/site.css?v=38">
+  <link rel="icon" type="image/png" sizes="192x192" href="../icons/icon-192.png?v=39">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png?v=39">
+  <script src="../js/theme-boot.js?v=39"></script>
+  <link rel="stylesheet" href="../css/site.css?v=39">
 </head>
-<body data-site-v="38">
+<body data-site-v="39">
   <nav class="site-nav" aria-label="Primary">
     <a class="brand" href="../">
-      <img class="brand-mark" src="../icons/icon-192.png?v=38" width="40" height="40" alt="Seclusa">
+      <img class="brand-mark" src="../icons/icon-192.png?v=39" width="40" height="40" alt="Seclusa">
     </a>
     <ul class="links">
       <li><a href="../#apps">Apps</a></li>
+      <li><a href="./" aria-current="page">Install</a></li>
       <li><a href="../tools/">Tools</a></li>
       <li><a href="../about/">About</a></li>
-      <li class="theme-menu">
-        <button type="button" class="theme-toggle" data-theme-toggle aria-expanded="false" aria-haspopup="dialog" aria-controls="theme-sheet">Theme</button>
-        <div class="theme-sheet" id="theme-sheet" data-theme-sheet role="dialog" aria-label="Theme" hidden>
-          <p class="theme-sheet__label">Mode</p>
-          <div class="theme-sheet__row" role="radiogroup" aria-label="Colour mode">
-            <button type="button" role="radio" data-theme-opt="system" aria-checked="false">System</button>
-            <button type="button" role="radio" data-theme-opt="light" aria-checked="false">Light</button>
-            <button type="button" role="radio" data-theme-opt="dark" aria-checked="false">Dark</button>
-          </div>
-        </div>
-      </li>
-    </ul>
+      <li><a href="../privacy/">Privacy</a></li>
+</ul>
   </nav>
 
   <main>
@@ -63,6 +54,7 @@
         <li><a href="#computer">Windows, Mac &amp; Linux</a></li>
         <li><a href="#mac-safari">Mac Safari</a></li>
         <li><a href="#remove">Remove an app</a></li>
+        <li><a href="#fdroid">F-Droid</a></li>
       </ul>
 
       <div class="install-grid">
@@ -133,10 +125,27 @@
           </ol>
         </section>
 
+        <section class="install-card install-card--wide" id="fdroid" aria-labelledby="h-fdroid">
+          <h2 id="h-fdroid">Android APKs (Calendar &amp; Notes)</h2>
+          <p class="install-card__where">Optional · F-Droid</p>
+          <p class="about-fdroid">
+            <img class="about-fdroid__logo" src="../icons/fdroid.svg" width="115" height="40" alt="Available on F-Droid">
+            <span>F-Droid repo: <a href="https://ambr3.github.io/fdroid/repo" rel="noopener noreferrer">https://ambr3.github.io/fdroid/repo</a></span>
+          </p>
+          <h3>The problem</h3>
+          <p>The web apps keep your events and notes inside the browser. If you clear your browser’s site data (often ticked along with history in “clear browsing data”), your notes and events are wiped too. Some phones, like iPhones, can also clear web app data that has not been used for a while.</p>
+          <h3>What the APK does</h3>
+          <p>The APK keeps its own private copy of your data in the app, not in your browser. Clearing Chrome or any other browser does not touch it. It has no internet permission, so it cannot go online at all.</p>
+          <p>It is not magic: uninstalling the app or clearing its storage in Android settings still deletes everything. Your data does not move over by itself either — save a backup in the web app and load it in the APK. Keep backups.</p>
+          <h3>Why I do not recommend them</h3>
+          <p>The Android builds are fully AI-generated. My web apps are plain files I can open and read. The APKs are Android code built into a package, and I cannot check that properly. Reminders do not work in them.</p>
+          <p>They are there if you want them: add the F-Droid repo above, or grab the <a href="https://github.com/ambr3/calendar/releases" rel="noopener noreferrer">Calendar APK</a> · <a href="https://github.com/ambr3/notes/releases" rel="noopener noreferrer">Notes APK</a>. The web apps are still the version I use and recommend.</p>
+        </section>
+
         <section class="install-card" id="why" aria-labelledby="h-why">
-          <h2 id="h-why">Why no app store?</h2>
+          <h2 id="h-why">Why not the Play Store or App Store?</h2>
           <p class="install-card__where">Short answer</p>
-          <p>The app installs straight from your browser. It works offline. No account. No tracking. Your stuff stays on your device.</p>
+          <p>The web apps install straight from your browser. They work offline. No account. No tracking. Your stuff stays on your device. F-Droid is only for the two optional Android APKs above.</p>
         </section>
       </div>
 
@@ -147,15 +156,35 @@
   <footer class="site-footer">
     <div class="foot-inner">
       <div class="foot-top">
-        <nav class="foot-map" aria-label="Site">
-          <a href="../#apps">Apps</a>
-          <a href="../about/">About</a>
-          <a href="../privacy/">Privacy</a>
-          <a href="../tools/">Tools</a>
-          <a href="../wallpapers/">Wallpapers</a>
-          <a href="https://github.com/ambr3" rel="noopener noreferrer">Source</a>
+        <nav class="foot-tree" aria-label="Site">
+          <div class="foot-tree__col">
+            <p class="foot-tree__head">Seclusa</p>
+            <ul>
+              <li><a href="../#apps">Apps</a></li>
+              <li><a href="../install/">Install</a></li>
+              <li><a href="../install/#fdroid">F-Droid</a></li>
+            </ul>
+          </div>
+          <div class="foot-tree__col">
+            <p class="foot-tree__head">Tools</p>
+            <ul>
+              <li><a href="../tools/">All tools</a></li>
+              <li><a href="../policy/">Policy checker</a></li>
+              <li><a href="../tools/letter/">Letter check</a></li>
+            </ul>
+          </div>
+          <div class="foot-tree__col">
+            <p class="foot-tree__head">Info</p>
+            <ul>
+              <li><a href="../about/">About</a></li>
+              <li><a href="../privacy/">Privacy</a></li>
+              <li><a href="../wallpapers/">Wallpapers</a></li>
+              <li><a href="https://github.com/ambr3" rel="noopener noreferrer">Source</a></li>
+            </ul>
+          </div>
         </nav>
-<div class="foot-social" aria-label="Profiles">
+        <div class="foot-actions">
+          <div class="foot-social" aria-label="Profiles">
       <a class="foot-ico" href="mailto:ambr3@dav3.mailer.me" aria-label="Email" title="Email">
         <img src="../icons/email.svg" alt="" width="20" height="20">
       </a>
@@ -166,6 +195,18 @@
         <img src="../icons/matrix.svg" alt="" width="20" height="20">
       </a>
     </div>
+          <div class="theme-menu">
+          <button type="button" class="theme-toggle" data-theme-toggle aria-expanded="false" aria-haspopup="dialog" aria-controls="theme-sheet">Theme</button>
+          <div id="theme-sheet" class="theme-sheet" data-theme-sheet role="dialog" aria-label="Theme" hidden>
+            <p class="theme-sheet__label">Mode</p>
+            <div class="theme-sheet__row" role="radiogroup" aria-label="Theme mode">
+              <button type="button" role="radio" data-theme-opt="system" aria-checked="true">System</button>
+              <button type="button" role="radio" data-theme-opt="light" aria-checked="false">Light</button>
+              <button type="button" role="radio" data-theme-opt="dark" aria-checked="false">Dark</button>
+            </div>
+          </div>
+        </div>
+        </div>
       </div>
       <div class="foot-tools">
         <p class="foot-tools__label">Tools I use</p>
@@ -181,11 +222,11 @@
         </div>
       </div>
       <div class="foot-bottom">
-        <p class="foot-legal"><span class="foot-legal__mark" aria-hidden="true">©</span><span class="foot-legal__text">2026 Seclusa · <a href="../COPYING.txt">GPL-3.0</a> · <span class="foot-ver">v38</span></span></p>
+        <p class="foot-legal"><span class="foot-legal__mark" aria-hidden="true">©</span><span class="foot-legal__text">2026 Seclusa · <a href="../COPYING.txt">GPL-3.0</a> · <span class="foot-ver">v39</span></span></p>
         <p class="foot-credit">Made with ❤️ 🇬🇧</p>
       </div>
     </div>
   </footer>
-  <script src="../js/site.js?v=38"></script>
+  <script src="../js/site.js?v=39"></script>
 </body>
 </html>

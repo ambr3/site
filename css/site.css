@@ -275,15 +275,16 @@ html[data-theme="light"] .site-nav .brand:hover .brand-mark {
 
 .site-nav .links {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  gap: 0.1rem;
+  align-items: center;
+  gap: 0;
   list-style: none;
-  margin: 0;
-  padding: 0;
+  margin: 0 0 0 auto;
+  padding: 3px;
   min-width: 0;
   max-width: 100%;
-  flex: 1 1 auto;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--fog) 7%, transparent);
 }
 
 .site-nav .links li {
@@ -291,36 +292,64 @@ html[data-theme="light"] .site-nav .brand:hover .brand-mark {
   min-width: 0;
 }
 
-.site-nav .links a {
+.site-nav .links a,
+.site-nav .links .theme-toggle {
   display: block;
-  padding: 0.4rem 0.8rem;
+  margin: 0;
+  padding: 0.42rem 0.55rem;
   color: var(--fog);
   font-family: var(--mono);
   font-size: 0.75rem;
   font-weight: 500;
-  border-radius: var(--radius);
-  /* A visible edge makes each link read as a button rather than loose text.
-     --line is theme-aware, so this needs no light/dark override. */
-  border: 1px solid var(--line-strong);
-  background: color-mix(in srgb, var(--fog) 6%, transparent);
+  line-height: 1.2;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
   text-decoration: none;
-  transition: color 0.15s var(--ease), background 0.15s var(--ease),
-    border-color 0.15s var(--ease), transform 0.15s var(--ease);
+  transition: color 0.15s var(--ease), background 0.15s var(--ease);
   white-space: nowrap;
 }
 
 .site-nav .links a:hover,
-.site-nav .links a:focus-visible,
-.site-nav .links a[aria-current="page"] {
-  color: var(--teal);
-  background: var(--teal-glow);
-  border-color: color-mix(in srgb, var(--teal) 55%, transparent);
+.site-nav .links .theme-toggle:hover {
+  color: var(--paper);
+  background: color-mix(in srgb, var(--fog) 14%, transparent);
   text-decoration: none;
 }
 
-/* Lift on hover only — a resting nav should not look interactive everywhere. */
-.site-nav .links a:hover {
-  transform: translateY(-1px);
+.site-nav .links a:focus-visible,
+.site-nav .links .theme-toggle:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 60%, transparent);
+}
+
+.site-nav .links a[aria-current="page"] {
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 45%, transparent);
+}
+
+/* Theme sits apart from the page links as a setting, not a destination. */
+.site-nav .links .theme-menu {
+  margin-left: 0.2rem;
+  padding-left: 0.25rem;
+  border-left: 1px solid var(--line-strong);
+}
+
+@media (max-width: 560px) {
+  .site-nav .links {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .site-nav .links a,
+  .site-nav .links .theme-toggle {
+    padding: 0.42rem 0.55rem;
+    font-size: 0.7rem;
+  }
+  .site-nav .links .theme-menu {
+    margin-left: 0;
+    padding-left: 0.15rem;
+  }
 }
 
 .offline-main {
@@ -353,9 +382,71 @@ html[data-theme="light"] .site-nav .brand:hover .brand-mark {
 .site-footer .foot-top {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
-  gap: 0.85rem 1.25rem;
+  gap: 1.5rem 2rem;
+}
+
+.site-footer .foot-tree {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(7.5rem, 1fr));
+  gap: 1.25rem 2rem;
+  flex: 1 1 22rem;
+  min-width: 0;
+}
+
+.foot-tree__head {
+  margin: 0 0 0.5rem;
+  color: var(--paper);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.foot-tree ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.foot-tree a {
+  color: var(--fog);
+  text-decoration: none;
+  transition: color 0.15s var(--ease);
+}
+
+.foot-tree a:hover {
+  color: var(--accent);
+}
+
+.foot-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.75rem;
+  flex: 0 0 auto;
+}
+
+.site-footer .theme-sheet {
+  top: auto;
+  bottom: calc(100% + 0.45rem);
+  right: 0;
+}
+
+@media (max-width: 600px) {
+  .site-footer .foot-tree {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .foot-actions {
+    width: 100%;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
 }
 
 .site-footer .foot-map {
@@ -1506,6 +1597,86 @@ html.js .hero-lockup__rule {
   html.js .hero-lockup__rule { animation: none; }
 }
 
+/* —— F-Droid repo banner —— */
+.fdroid-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+  margin: 0 0 0.85rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--line-strong);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 10px 10px 0;
+  background: color-mix(in srgb, var(--ink-2) 72%, transparent);
+  color: var(--fog);
+  font-size: 0.86rem;
+  line-height: 1.45;
+}
+.fdroid-banner__logo {
+  flex: 0 0 auto;
+  width: auto;
+  height: 44px;
+  display: block;
+}
+.fdroid-banner__body {
+  flex: 1 1 14rem;
+  min-width: 0;
+}
+.fdroid-banner__title {
+  margin: 0;
+  color: var(--paper);
+  font-weight: 600;
+}
+.fdroid-banner__note {
+  margin: 0.15rem 0 0;
+  color: var(--fog);
+}
+.fdroid-banner__note a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.fdroid-banner__cta {
+  flex: 0 0 auto;
+  padding: 0.45rem 0.8rem;
+  border: 1px solid color-mix(in srgb, var(--accent) 55%, var(--line-strong));
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  color: var(--accent);
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: border-color 0.2s var(--ease), background-color 0.2s var(--ease);
+}
+.fdroid-banner__cta:hover,
+.fdroid-banner__cta:focus-visible {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 22%, transparent);
+  outline: none;
+}
+.fdroid-banner__cta:focus-visible {
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 45%, transparent);
+}
+.about-fdroid {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.65rem 0.85rem;
+  border: 1px solid var(--line-strong);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+}
+.about-fdroid__logo {
+  flex: 0 0 auto;
+  width: auto;
+  height: 40px;
+  display: block;
+}
+
 /* —— Install tip —— */
 .install-tip {
   margin: 0;
@@ -1580,6 +1751,9 @@ html[data-theme="light"] .app-tile {
 html[data-theme="light"] .app-store-actions {
   background: color-mix(in srgb, var(--ink-2) 55%, transparent);
 }
+html[data-theme="light"] .fdroid-banner {
+  background: linear-gradient(165deg, #ffffff 0%, #f3f6fb 100%);
+}
 html[data-theme="light"] .install-tip {
   background: color-mix(in srgb, var(--accent) 12%, #fff);
 }
@@ -1597,6 +1771,9 @@ html[data-theme="light"] .install-tip {
   }
   html:not([data-theme="dark"]) .app-store-actions {
     background: color-mix(in srgb, var(--ink-2) 55%, transparent);
+  }
+  html:not([data-theme="dark"]) .fdroid-banner {
+    background: linear-gradient(165deg, #ffffff 0%, #f3f6fb 100%);
   }
   html:not([data-theme="dark"]) .install-tip {
     background: color-mix(in srgb, var(--accent) 12%, #fff);
