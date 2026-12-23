@@ -558,13 +558,37 @@ html[data-theme="light"] .site-nav .brand:hover .brand-mark {
 .foot-tools__link {
   display: inline-flex;
   align-items: center;
+  gap: 0.4rem;
   min-height: 2rem;
+  color: var(--paper);
+  font-family: var(--display);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.foot-tools__link:hover {
+  color: var(--accent);
 }
 
 .foot-tools__logo {
   display: block;
   width: auto;
   height: 1.5rem;
+}
+
+.foot-tools__logo--github {
+  height: 1.15rem;
+}
+
+html[data-theme="light"] .foot-tools__logo--github {
+  filter: brightness(0);
+}
+
+@media (prefers-color-scheme: light) {
+  html:not([data-theme="dark"]) .foot-tools__logo--github {
+    filter: brightness(0);
+  }
 }
 
 /* OpenCode's artwork fills its box. Grok Build has padding, so a shorter
